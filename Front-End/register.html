@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sistema Estágio - Cadastro</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        
+        <div class="card">
+            <div class="avatar">
+                <i class="bx bx-user-plus"></i>
+            </div>
+
+            <form class="auth-form" id="registerForm">
+                <h2>CADASTRE-SE</h2>
+
+                <div class="input-box">
+                    <i class="bx bxs-user"></i>
+                    <input id="registerName" type="text" placeholder="Nome completo" required />
+                </div>
+                <div class="error" id="registerNameError" aria-live="polite"></div>
+
+                <div class="input-box">
+                    <i class="bx bxs-user-circle"></i>
+                    <input id="registerUsername" type="text" placeholder="Nome de usuário (apenas letras)" required />
+                </div>
+                <div class="error" id="registerUsernameError" aria-live="polite"></div>
+
+                <div class="input-box">
+                    <i class="bx bx-envelope"></i>
+                    <input id="registerEmail" type="email" placeholder="Email (apenas @gmail.com)" required />
+                </div>
+                <div class="error" id="registerEmailError" aria-live="polite"></div>
+
+                <div class="input-box">
+                    <i class="bx bxs-lock-alt"></i>
+                    <input id="registerPassword" type="password" placeholder="Senha" required />
+                </div>
+                <p class="field-hint">A senha deve ter no mínimo 6 caracteres, incluindo pelo menos 1 número e 1 letra maiúscula.</p>
+                <div class="error" id="registerPasswordError" aria-live="polite"></div>
+
+                <button class="btn primary" type="submit">CRIAR CONTA</button>
+
+                <div class="register">
+                    <p>Já tem uma conta? <button type="button" id="goBackLogin" class="btn-link">Voltar ao Login</button></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app-config.js"></script>
+    <script>
+        
+        const goBackLoginBtn = document.getElementById('goBackLogin');
+        
+        goBackLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+
+        
+        (function() {
+            const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || window.APP_CONFIG?.apiBaseUrl || 'http://localhost:5117/api').replace(/\/$/, '');
+            const registerForm = document.getElementById('registerForm');
+
+            function showError(id, message) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = message || '';
+            }
+
+            function clearErrors() {
+                showError('registerNameError', '');
+                showError('registerUsernameError', '');
+                showError('registerEmailError', '');
+                showError('registerPasswordError', '');
+            }
+
+            function validateEmail(email) {
+                if (!email) return false;
+                if (email.length > 100) return false;
+                return email.toLowerCase().endsWith('@gmail.com');
+            }
+
+            function validateUsername(username) {
+                if (!username) return false;
+                if (username.length > 100) return false;
+                return /^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/.test(username);
+            }
+
+            function validatePassword(pwd) {
+                if (typeof pwd !== 'string' || pwd.length < 6) return false;
+                return /[0-9]/.test(pwd) && /[A-Z]/.test(pwd);
+            }
+
+            if (registerForm) {
+                registerForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    clearErrors();
+
+                    const name = document.getElementById('registerName').value.trim();
+                    const username = document.getElementById('registerUsername').value.trim();
+                    const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+                    const password = document.getElementById('registerPassword').value;
+
+                    if (!name || name.length < 3) {
+                        showError('registerNameError', 'Nome obrigatório e deve ter pelo menos 3 caracteres.');
+                        return;
+                    }
+
+                    if (!validateUsername(username)) {
+                        showError('registerUsernameError', 'Nome de usuário inválido. Use apenas letras e espaços, máximo 100 caracteres.');
+                        return;
+                    }
+
+                    if (!validateEmail(email)) {
+                        showError('registerEmailError', 'Email inválido. Deve terminar em @gmail.com e ter até 100 caracteres.');
+                        return;
+                    }
+
+                    if (!validatePassword(password)) {
+                        showError('registerPasswordError', 'Senha inválida. Deve ter no mínimo 6 caracteres, incluindo pelo menos 1 número e 1 letra maiúscula.');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                            body: JSON.stringify({ nome: name, username, email, password })
+                        });
+                        const payload = await response.json().catch(() => ({}));
+                        if (!response.ok) {
+                            showError('registerUsernameError', payload.erro || 'Não foi possível criar a conta.');
+                            return;
+                        }
+                        localStorage.setItem('authToken', payload.token);
+                        localStorage.setItem('userData', JSON.stringify({ name: payload.nome, userEmail: payload.email }));
+                        alert('Conta criada com sucesso! Redirecionando...');
+                        window.location.href = 'dashboard.html';
+                    } catch {
+                        showError('registerUsernameError', 'Não foi possível conectar ao servidor.');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

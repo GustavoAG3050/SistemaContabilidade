@@ -1,0 +1,120 @@
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\mario\source\repos\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\facec.lab04\Desktop\Projeto Estágio\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V5.5.1\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\facec.lab04\Desktop\Projeto Estágio V6.0\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.dll
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\Usuario\Downloads\Sistema Estágio V12.0 - Banco de Dados MySql\Sistema Estágio V12.0 - Banco de Dados MySql\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Debug\net8.0\ref\tcc.ServiceDefaults.dll

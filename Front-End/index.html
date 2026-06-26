@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sistema Estágio - Login</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        
+        <div class="card">
+            <div class="avatar">
+                <i class="bx bx-user"></i>
+            </div>
+
+            <form class="auth-form" id="loginForm">
+                        <h2>LOGIN</h2>
+
+                        <div class="input-box">
+                            <i class="bx bxs-user"></i>
+                            <input id="loginIdentifier" type="text" placeholder="Email ou usuário" required />
+                        </div>
+                        <div class="error" id="loginIdentifierError" aria-live="polite"></div>
+
+                        <div class="input-box">
+                            <i class="bx bxs-lock-alt"></i>
+                            <input id="loginPassword" type="password" placeholder="Senha" required />
+                        </div>
+                        <div class="error" id="loginPasswordError" aria-live="polite"></div>
+
+                <div class="row between">
+                    <label class="checkbox">
+                        <input type="checkbox" />
+                        <span>Lembrar-me</span>
+                    </label>
+                </div>
+
+                <button class="btn primary" type="submit">LOGIN</button>
+
+                <div class="register">
+                    <p>Não tem uma conta? <button type="button" id="openRegister" class="btn-link">Cadastre-se</button></p>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    
+    <div id="loginBlockModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <h3>Acesso bloqueado</h3>
+            <p id="loginBlockMessage">Acesso bloqueado por tentativas inválidas. Aguarde 10 segundos.</p>
+            <p id="loginBlockTimer" style="font-size: 2rem; font-weight: bold; text-align: center; margin: 16px 0;">10</p>
+        </div>
+    </div>
+
+    <script src="app-config.js"></script>
+    <script>
+        
+        const openBtn = document.getElementById('openRegister');
+
+        openBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('register.html', '_blank');
+        });
+
+        
+        (function() {
+            const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || window.APP_CONFIG?.apiBaseUrl || 'http://localhost:5117/api').replace(/\/$/, '');
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = loginForm?.querySelector('button[type="submit"]');
+            const loginIdentifier = document.getElementById('loginIdentifier');
+            const loginPassword = document.getElementById('loginPassword');
+            const blockModal = document.getElementById('loginBlockModal');
+            const blockTimerEl = document.getElementById('loginBlockTimer');
+            const blockMessageEl = document.getElementById('loginBlockMessage');
+
+            let failedAttempts = 0;
+            let blockInterval = null;
+            const MAX_ATTEMPTS = 3;
+            const BLOCK_SECONDS = 10;
+
+            function showError(id, message) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = message || '';
+            }
+
+            function validateEmail(email) {
+                if (!email) return false;
+                if (email.length > 100) return false;
+                return email.toLowerCase().endsWith('@gmail.com');
+            }
+
+            function validateUsername(username) {
+                if (!username) return false;
+                if (username.length > 100) return false;
+                return /^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/.test(username);
+            }
+
+            function setFormDisabled(disabled) {
+                if (loginIdentifier) loginIdentifier.disabled = disabled;
+                if (loginPassword) loginPassword.disabled = disabled;
+                if (loginBtn) loginBtn.disabled = disabled;
+            }
+
+            function showBlockModal(secondsLeft) {
+                if (!blockModal) return;
+                blockModal.classList.add('visible');
+                blockModal.setAttribute('aria-hidden', 'false');
+                if (blockTimerEl) blockTimerEl.textContent = String(secondsLeft);
+                if (blockMessageEl) {
+                    blockMessageEl.textContent = 'Acesso bloqueado por tentativas inválidas. Aguarde ' + secondsLeft + ' segundos.';
+                }
+            }
+
+            function hideBlockModal() {
+                if (!blockModal) return;
+                blockModal.classList.remove('visible');
+                blockModal.setAttribute('aria-hidden', 'true');
+            }
+
+            function startBlockCountdown() {
+                let secondsLeft = BLOCK_SECONDS;
+                setFormDisabled(true);
+                showBlockModal(secondsLeft);
+
+                if (blockInterval) clearInterval(blockInterval);
+                blockInterval = setInterval(function() {
+                    secondsLeft -= 1;
+                    if (secondsLeft <= 0) {
+                        clearInterval(blockInterval);
+                        blockInterval = null;
+                        hideBlockModal();
+                        failedAttempts = 0;
+                        setFormDisabled(false);
+                        showError('loginPasswordError', '');
+                        return;
+                    }
+                    showBlockModal(secondsLeft);
+                }, 1000);
+            }
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    if (blockInterval) return;
+
+                    showError('loginIdentifierError', '');
+                    showError('loginPasswordError', '');
+
+                    const identifier = loginIdentifier.value.trim();
+                    const password = loginPassword.value;
+
+                    const identifierIsEmail = identifier.includes('@');
+
+                    if (identifierIsEmail) {
+                        if (!validateEmail(identifier)) {
+                            showError('loginIdentifierError', 'Email inválido. Deve terminar em @gmail.com e ter até 100 caracteres.');
+                            return;
+                        }
+                    } else {
+                        if (!validateUsername(identifier)) {
+                            showError('loginIdentifierError', 'Nome de usuário inválido. Use apenas letras (até 100 caracteres).');
+                            return;
+                        }
+                    }
+
+                    if (!password) {
+                        showError('loginPasswordError', 'Senha obrigatória.');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                            body: JSON.stringify({ identifier, password })
+                        });
+                        const payload = await response.json().catch(() => ({}));
+                        if (!response.ok) {
+                            failedAttempts += 1;
+                            if (failedAttempts >= MAX_ATTEMPTS) {
+                                showError('loginPasswordError', 'Muitas tentativas inválidas. Acesso bloqueado temporariamente.');
+                                startBlockCountdown();
+                                return;
+                            }
+                            showError('loginPasswordError', payload.erro || 'Credenciais inválidas.');
+                            return;
+                        }
+                        failedAttempts = 0;
+                        localStorage.setItem('authToken', payload.token);
+                        localStorage.setItem('userData', JSON.stringify({ name: payload.nome, userEmail: payload.email }));
+                        window.location.href = 'dashboard.html';
+                    } catch {
+                        showError('loginPasswordError', 'Não foi possível conectar ao servidor.');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

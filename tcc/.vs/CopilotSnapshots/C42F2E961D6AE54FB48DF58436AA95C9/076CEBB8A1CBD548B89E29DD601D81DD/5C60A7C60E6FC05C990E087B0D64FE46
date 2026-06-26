@@ -1,0 +1,10 @@
+﻿{
+  // Copie este arquivo para appsettings.Local.json (não versionado) e preencha os valores.
+  // O appsettings.Local.json sobrescreve appsettings.json nesta máquina.
+  "MySql": {
+    
+     "Port": 3306,
+    "Database": "sistema_estagio",
+    "Password": "root"
+  }
+}

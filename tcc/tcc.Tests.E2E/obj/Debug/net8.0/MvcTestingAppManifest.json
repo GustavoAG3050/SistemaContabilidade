@@ -1,0 +1,6 @@
+{
+  "tcc, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\gusta\\OneDrive\\Área de Trabalho\\SistemaContabilidade-main\\tcc\\tcc",
+  "tcc.ServiceDefaults, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\gusta\\OneDrive\\Área de Trabalho\\SistemaContabilidade-main\\tcc\\tcc.ServiceDefaults",
+  "tcc.Tests.Integration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\gusta\\OneDrive\\Área de Trabalho\\SistemaContabilidade-main\\tcc\\tcc.Tests.Integration",
+  "tcc.Tests.Unit, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\gusta\\OneDrive\\Área de Trabalho\\SistemaContabilidade-main\\tcc\\tcc.Tests.Unit"
+}

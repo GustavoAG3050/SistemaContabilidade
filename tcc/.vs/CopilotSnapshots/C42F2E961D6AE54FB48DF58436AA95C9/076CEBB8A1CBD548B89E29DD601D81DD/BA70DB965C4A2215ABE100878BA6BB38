@@ -1,0 +1,7 @@
+﻿-- Execute no MySQL Workbench ou no mysql CLI ANTES do primeiro "dotnet run".
+-- O nome do banco deve ser o MESMO valor de MySql:Database em appsettings.json.
+
+-- >>> EDITE AQUI se alterou o nome do banco em appsettings.json:
+  --CREATE DATABASE IF NOT EXISTS sistema_estagio 
+  --CHARACTER SET utf8mb4 
+  --COLLATE utf8mb4_unicode_ci; 

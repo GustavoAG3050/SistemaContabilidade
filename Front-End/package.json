@@ -1,0 +1,7 @@
+{
+  "name": "sistema-contabilidade-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-config.js"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\data\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\data\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\movimento\\venda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\movimento\\venda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\endpoints\\apiendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\endpoints\\apiendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{572EF7A9-E63E-B6BC-9388-CD97CED58DF8}|tcc\\tcc.csproj|solutionrelative:tcc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DDCC2440-8135-4C95-ACF2-501D1A52237B}|tcc.Tests.Integration\\tcc.Tests.Integration.csproj|c:\\users\\usuario\\downloads\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistema est\u00E1gio v12.0 - banco de dados mysql\\sistemacontabilidade-main\\tcc\\tcc.tests.integration\\data\\databaseinitializerintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DDCC2440-8135-4C95-ACF2-501D1A52237B}|tcc.Tests.Integration\\tcc.Tests.Integration.csproj|solutionrelative:tcc.tests.integration\\data\\databaseinitializerintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "20260612011731_InitialMySqlSchema.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs",
+              "RelativeDocumentMoniker": "tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs",
+              "RelativeToolTip": "tcc\\Migrations\\20260612011731_InitialMySqlSchema.cs",
+              "ViewState": "AgIAAC0BAAAAAAAAAAAQwAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:17:31.736Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20260612011552_AjusteDataEmissao.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs",
+              "RelativeDocumentMoniker": "tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs",
+              "RelativeToolTip": "tcc\\Migrations\\20260612011552_AjusteDataEmissao.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:15:53.04Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ApiEndpoints.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Endpoints\\ApiEndpoints.cs",
+              "RelativeDocumentMoniker": "tcc\\Endpoints\\ApiEndpoints.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Endpoints\\ApiEndpoints.cs",
+              "RelativeToolTip": "tcc\\Endpoints\\ApiEndpoints.cs",
+              "ViewState": "AgIAAIMBAAAAAAAAAAASwJABAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:05:47.637Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ServiceCollectionExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeDocumentMoniker": "tcc\\Extensions\\ServiceCollectionExtensions.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeToolTip": "tcc\\Extensions\\ServiceCollectionExtensions.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAawBgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:03:12.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DatabaseInitializerIntegrationTests.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc.Tests.Integration\\Data\\DatabaseInitializerIntegrationTests.cs",
+              "RelativeDocumentMoniker": "tcc.Tests.Integration\\Data\\DatabaseInitializerIntegrationTests.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc.Tests.Integration\\Data\\DatabaseInitializerIntegrationTests.cs",
+              "RelativeToolTip": "tcc.Tests.Integration\\Data\\DatabaseInitializerIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:01:47.714Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Program.cs",
+              "RelativeDocumentMoniker": "tcc\\Program.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Program.cs",
+              "RelativeToolTip": "tcc\\Program.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAmwEQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T01:01:25.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "tcc\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "tcc\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAYwEwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T00:50:29.032Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Venda.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\movimento\\Venda.cs",
+              "RelativeDocumentMoniker": "tcc\\movimento\\Venda.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\movimento\\Venda.cs",
+              "RelativeToolTip": "tcc\\movimento\\Venda.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T00:50:17.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DatabaseInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Data\\DatabaseInitializer.cs",
+              "RelativeDocumentMoniker": "tcc\\Data\\DatabaseInitializer.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Downloads\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\Sistema Est\u00E1gio V12.0 - Banco de Dados MySql\\SistemaContabilidade-main\\tcc\\tcc\\Data\\DatabaseInitializer.cs",
+              "RelativeToolTip": "tcc\\Data\\DatabaseInitializer.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAkwA4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T00:48:00.356Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+﻿namespace tcc.Data;
+
+/// <summary>
+/// Monta a connection string do MySQL a partir de appsettings.json (seção MySql).
+/// Em outro PC, edite somente Port e Database em appsettings.json (ou appsettings.Local.json).
+/// </summary>
+public sealed class MySqlSettings
+{
+    /// <summary>Host do MySQL. MySQL local em cada PC: mantenha "localhost".</summary>
+    public string Host { get; set; } = "localhost";
+
+    /// <summary>Porta do MySQL. Padrão 3306 — edite se sua instalação usar outra porta.</summary>
+    public int Port { get; set; } = 3306;
+
+    /// <summary>Nome do banco de dados. Edite em cada PC se quiser bancos separados.</summary>
+    public string Database { get; set; } = "sistema_estagio";
+
+    /// <summary>Usuário MySQL. Padrão root — altere se necessário.</summary>
+    public string User { get; set; } = "root";
+
+    /// <summary>Senha MySQL. Prefira definir em appsettings.Local.json (não versionado).</summary>
+    public string Password { get; set; } = "";
+}
+
+public static class MySqlConnectionBuilder
+{
+    public static MySqlSettings GetSettings(IConfiguration configuration)
+    {
+        var settings = new MySqlSettings();
+        configuration.GetSection("MySql").Bind(settings);
+        return settings;
+    }
+
+    public static string BuildConnectionString(IConfiguration configuration)
+    {
+        var settings = GetSettings(configuration);
+        return $"Server={settings.Host};Port={settings.Port};Database={settings.Database};User={settings.User};Password={settings.Password};CharSet=utf8mb4;";
+    }
+}

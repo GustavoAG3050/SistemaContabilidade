@@ -1,0 +1,880 @@
+[
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAuditoriaEndpoints\u003Eb__1_0",
+    "RelativePath": "api/auditoria/relatorio",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.RelatorioAuditoriaRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.AuthEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAuthEndpoints\u003Eb__0_1",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Auth.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.AuthEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAuthEndpoints\u003Eb__0_2",
+    "RelativePath": "api/auth/refresh",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.AuthEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAuthEndpoints\u003Eb__0_0",
+    "RelativePath": "api/auth/register",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Auth.RegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCambioEndpoints\u003Eb__9_0",
+    "RelativePath": "api/cambio/usd",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCategoriaEndpoints\u003Eb__5_0",
+    "RelativePath": "api/categorias/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCategoriaEndpoints\u003Eb__5_2",
+    "RelativePath": "api/categorias/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.CategoriaRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCategoriaEndpoints\u003Eb__5_1",
+    "RelativePath": "api/categorias/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCategoriaEndpoints\u003Eb__5_3",
+    "RelativePath": "api/categorias/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.CategoriaRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCategoriaEndpoints\u003Eb__5_4",
+    "RelativePath": "api/categorias/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapClienteEndpoints\u003Eb__2_0",
+    "RelativePath": "api/clientes/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapClienteEndpoints\u003Eb__2_2",
+    "RelativePath": "api/clientes/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.ClienteRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapClienteEndpoints\u003Eb__2_1",
+    "RelativePath": "api/clientes/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapClienteEndpoints\u003Eb__2_3",
+    "RelativePath": "api/clientes/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.ClienteRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapClienteEndpoints\u003Eb__2_4",
+    "RelativePath": "api/clientes/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_2",
+    "RelativePath": "api/compras-fornecedor/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_4",
+    "RelativePath": "api/compras-fornecedor/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.CompraFornecedorRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_3",
+    "RelativePath": "api/compras-fornecedor/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_5",
+    "RelativePath": "api/compras-fornecedor/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.CompraFornecedorRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_6",
+    "RelativePath": "api/compras-fornecedor/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_0",
+    "RelativePath": "api/compras-fornecedor/catalogo/{categoria}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categoria",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapCompraFornecedorEndpoints\u003Eb__6_1",
+    "RelativePath": "api/compras-fornecedor/finalizar",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.FinalizarCompraRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFornecedorEndpoints\u003Eb__4_0",
+    "RelativePath": "api/fornecedores/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFornecedorEndpoints\u003Eb__4_2",
+    "RelativePath": "api/fornecedores/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.FornecedorRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFornecedorEndpoints\u003Eb__4_1",
+    "RelativePath": "api/fornecedores/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFornecedorEndpoints\u003Eb__4_3",
+    "RelativePath": "api/fornecedores/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.FornecedorRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFornecedorEndpoints\u003Eb__4_4",
+    "RelativePath": "api/fornecedores/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFuncionarioEndpoints\u003Eb__3_0",
+    "RelativePath": "api/funcionarios/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFuncionarioEndpoints\u003Eb__3_2",
+    "RelativePath": "api/funcionarios/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.FuncionarioRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFuncionarioEndpoints\u003Eb__3_1",
+    "RelativePath": "api/funcionarios/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFuncionarioEndpoints\u003Eb__3_3",
+    "RelativePath": "api/funcionarios/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.FuncionarioRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapFuncionarioEndpoints\u003Eb__3_4",
+    "RelativePath": "api/funcionarios/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapItemEndpoints\u003Eb__7_0",
+    "RelativePath": "api/itens/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapItemEndpoints\u003Eb__7_2",
+    "RelativePath": "api/itens/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.ItemRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapItemEndpoints\u003Eb__7_1",
+    "RelativePath": "api/itens/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapItemEndpoints\u003Eb__7_3",
+    "RelativePath": "api/itens/{id:guid}",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.ItemRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapItemEndpoints\u003Eb__7_4",
+    "RelativePath": "api/itens/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapVendaEndpoints\u003Eb__8_0",
+    "RelativePath": "api/vendas/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapVendaEndpoints\u003Eb__8_2",
+    "RelativePath": "api/vendas/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "tcc.Endpoints.CreateVendaRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapVendaEndpoints\u003Eb__8_1",
+    "RelativePath": "api/vendas/{id:guid}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "tcc.Endpoints.ApiEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapVendaEndpoints\u003Eb__8_3",
+    "RelativePath": "api/vendas/{id:guid}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

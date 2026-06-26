@@ -1,0 +1,33 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "MySql": {
+    // Host fixo — MySQL local em cada PC (não precisa alterar)
+    "Host": "localhost",
+
+    // >>> EDITE AQUI no outro PC: porta do MySQL (padrão 3306)
+    "Port": 3307,
+
+    // >>> EDITE AQUI no outro PC: nome do banco desta máquina
+    "Database": "sistema_estagio_",
+
+    // Usuário/senha do MySQL local (senha: prefira appsettings.Local.json)
+    "User": "root",
+    "Password": "root"
+  },
+  "Cambio": {
+    "UsdUrl": "json/last/USD-BRL"
+  },
+  "Jwt": {
+    "Key": "SistemaEstagio_Dev_Secret_Key_Min32Chars!!",
+    "Issuer": "SistemaEstagio",
+    "Audience": "SistemaEstagio",
+    "ExpirationMinutes": 15,
+    "IdleWarningSeconds": 15
+  }
+}

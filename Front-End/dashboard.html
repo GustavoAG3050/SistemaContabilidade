@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Estágio - Dashboard</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class='bx bx-building-house'></i>
+                <span>Sistema Estágio</span>
+            </div>
+            
+            <ul class="nav-items">
+                <li><a href="#cadastros" class="active"><i class='bx bx-user'></i> Cadastros</a></li>
+                <li><a href="#item"><i class='bx bx-package'></i> Item</a></li>
+                <li><a href="#venda"><i class='bx bx-cart'></i> Venda</a></li>
+                <li><a href="#compra"><i class='bx bx-store'></i> Compra</a></li>
+                <li><a href="#relatorio"><i class='bx bx-bar-chart-alt-2'></i> Relatório</a></li>
+            </ul>
+
+            <div class="exchange-banner" id="exchangeBanner" aria-live="polite" title="Cotação USD/BRL">
+                <i class='bx bx-dollar-circle'></i>
+                <span id="exchangeRateText">$1,00 = R$ --</span>
+            </div>
+
+            <div class="user-menu">
+                <button type="button" id="cartNavBtn" class="cart-nav-btn" title="Carrinho de compras" aria-label="Carrinho">
+                    <i class='bx bx-cart'></i>
+                    <span id="cartBadge" class="cart-badge">0</span>
+                </button>
+                <button id="userProfileBtn" class="profile-btn">
+                    <i class='bx bx-user-circle'></i>
+                    <span class="user-name">Usuário</span>
+                </button>
+                <a href="index.html" class="logout"><i class='bx bx-log-out'></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <!-- Cadastros lateral -->
+        <section id="cadastros-section" class="section-content">
+            <!-- first level menu inside sidebar -->
+            <div class="sidebar" id="cadastros-sidebar">
+                <div class="sidebar-content level1">
+                    <a href="#" class="sidebar-item" id="cad-clients-link">
+                        <i class='bx bx-user'></i> Clientes
+                    </a>
+                    <a href="#" class="sidebar-item" id="cad-funcs-link">
+                        <i class='bx bx-user-check'></i> Funcionários
+                    </a>
+                    <a href="#" class="sidebar-item" id="cad-fornec-link">
+                        <i class='bx bx-building'></i> Fornecedores
+                    </a>
+                </div>
+                    <div class="sidebar-content level2" id="cad-clients-menu" style="display:none;">
+                    <button class="back-arrow"><i class='bx bx-left-arrow-alt'></i></button>
+                    <a href="#cliente-novo" class="sidebar-item" onclick="switchContent('cliente-novo', this); loadClients()">
+                        <i class='bx bx-user-plus'></i> Cadastrar Cliente
+                    </a>
+                    <a href="#clientes-lista" class="sidebar-item" onclick="switchContent('clientes-lista', this); loadClients()">
+                        <i class='bx bx-list-ul'></i> Clientes Cadastrados
+                    </a>
+                </div>
+                <div class="sidebar-content level2" id="cad-funcs-menu" style="display:none;">
+                    <button class="back-arrow"><i class='bx bx-left-arrow-alt'></i></button>
+                    <a href="#funcionario-novo" class="sidebar-item" onclick="switchContent('funcionario-novo', this); loadFuncionarios()">
+                        <i class='bx bx-user-plus'></i> Cadastrar Funcionário
+                    </a>
+                    <a href="#funcionarios-lista" class="sidebar-item" onclick="switchContent('funcionarios-lista', this); loadFuncionarios()">
+                        <i class='bx bx-list-ul'></i> Funcionários Cadastrados
+                    </a>
+                </div>
+                <div class="sidebar-content level2" id="cad-fornec-menu" style="display:none;">
+                    <button class="back-arrow"><i class='bx bx-left-arrow-alt'></i></button>
+                    <a href="#fornecedor-novo" class="sidebar-item" onclick="switchContent('fornecedor-novo', this); loadFornecedores()">
+                        <i class='bx bx-plus-circle'></i> Cadastrar Fornecedor
+                    </a>
+                    <a href="#fornecedores-lista" class="sidebar-item" onclick="switchContent('fornecedores-lista', this); loadFornecedores()">
+                        <i class='bx bx-list-ul'></i> Fornecedores Cadastrados
+                    </a>
+                </div>
+            </div>
+            <div class="main-content">
+                <!-- Cadastro de Cliente -->
+                <div id="cliente-novo" class="content-area">
+                    <h2>Cadastrar Novo Cliente</h2>
+                    <form id="clienteForm" class="form-padrao">
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" id="nome" required>
+                            <div class="input-error" id="nomeError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF (apenas dígitos)</label>
+                            
+                            <input type="text" id="cpf" class="cpf-mask" maxlength="14" required>
+                            <div class="input-error" id="cpfError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" id="endereco" required>
+                            <div class="input-error" id="enderecoError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" id="telefone" class="telefone-mask" required>
+                            <div class="input-error" id="telefoneError"></div>
+                        </div>
+                        <button type="submit" class="btn-save">Cadastrar Cliente</button>
+                    </form>
+                </div>
+                
+                <!-- Clientes Cadastrados -->
+                <div id="clientes-lista" class="content-area" style="display: none;">
+                    <h2>Clientes Cadastrados</h2>
+                    <table id="clientesTable">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Endereço</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientTableBody">
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Cadastro de Funcionário -->
+                <div id="funcionario-novo" class="content-area" style="display: none;">
+                    <h2>Cadastrar Novo Funcionário</h2>
+                    <form id="funcionarioForm">
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" id="nomeFuncionario" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF (apenas dígitos)</label>
+                            
+                            <input type="text" id="cpfFuncionario" maxlength="14" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cargo</label>
+                            <input type="text" id="cargoFuncionario" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" id="telefoneFuncionario" class="telefone-mask" required>
+                        </div>
+                        <button type="submit" class="btn-save">Cadastrar Funcionário</button>
+                    </form>
+                </div>
+
+                <!-- Funcionários Cadastrados -->
+                <div id="funcionarios-lista" class="content-area" style="display: none;">
+                    <h2>Funcionários Cadastrados</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Cargo</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="funcionariosTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Cadastro de Fornecedor -->
+                <div id="fornecedor-novo" class="content-area" style="display: none;">
+                    <h2>Cadastrar Novo Fornecedor</h2>
+                    <form id="fornecedorForm" class="form-padrao">
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="tipoCompra" required>
+                                <option value="">Selecione a categoria</option>
+                                <option value="Comida">Comida</option>
+                                <option value="Bebida">Bebida</option>
+                            </select>
+                            <div class="input-error" id="tipoCompraError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>CNPJ (formato: XX.XXX.XXX/XXXX-XX)</label>
+                            <input type="text" id="cnpj" class="cnpj-mask" maxlength="18" required>
+                            <div class="input-error" id="cnpjError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" id="enderecoFornecedor" required>
+                            <div class="input-error" id="enderecoFornecedorError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" id="telefoneFornecedor" class="telefone-mask" required>
+                            <div class="input-error" id="telefoneFornecedorError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="emailFornecedor" required>
+                            <div class="input-error" id="emailFornecedorError"></div>
+                        </div>
+                        <button type="submit" class="btn-save">Cadastrar Fornecedor</button>
+                    </form>
+                </div>
+
+                <!-- Fornecedores Cadastrados -->
+                <div id="fornecedores-lista" class="content-area" style="display: none;">
+                    <h2>Fornecedores Cadastrados</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Categoria</th>
+                                <th>CNPJ</th>
+                                <th>Endereço</th>
+                                <th>Telefone</th>
+                                <th>Email</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fornecedoresTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Item -->
+        <section id="item-section" class="section-content" style="display: none;">
+            <div class="sidebar">
+                <div class="sidebar-content">
+                    <a href="#estoque-itens" class="sidebar-item" onclick="switchContent('estoque-itens', this); loadItems()">
+                        <i class='bx bx-box'></i>
+                        Estoque
+                    </a>
+                    <a href="#itens-cadastrados" class="sidebar-item" onclick="switchContent('itens-cadastrados', this)">
+                        <i class='bx bx-package'></i>
+                        Itens Cadastrados
+                    </a>
+                    <a href="#cadastrar-item" class="sidebar-item" onclick="switchContent('cadastrar-item', this)">
+                        <i class='bx bx-plus-circle'></i>
+                        Cadastrar Item
+                    </a>
+                    <a href="#categorias-item" class="sidebar-item" onclick="switchContent('categorias-item', this); loadCategorias()">
+                        <i class='bx bx-list-check'></i>
+                        Categorias
+                    </a>
+                </div>
+            </div>
+            <div class="main-content">
+                <div id="cadastrar-item" class="content-area">
+                    <h2>Cadastrar Item</h2>
+                    <form id="itemForm">
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição</label>
+                            <input type="text" id="itemDescricao" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Unitário</label>
+                            <input type="number" id="itemValor" step="0.01" required>
+                            <small class="field-hint">Informe apenas valores numéricos decimais (ex.: 10.50).</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="itemCategoria" required style="max-height: 150px; overflow-y: auto;">
+                                <option value="">Selecione uma categoria...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantidade no Estoque</label>
+                            <input type="number" id="itemQuantidade" step="1" required>
+                        </div>
+                        <button type="submit" class="btn-save">Cadastrar Item</button>
+                    </form>
+                </div>
+                <div id="estoque-itens" class="content-area" style="display:none">
+                    <h2>Estoque</h2>
+                    <p style="color:#6c757d;margin-bottom:1rem;">Todos os produtos com quantidade em estoque (cadastrados manualmente e recebidos de fornecedores).</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Categoria</th>
+                                <th class="text-right">Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estoqueTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="itens-cadastrados" class="content-area" style="display:none">
+                    <h2>Itens Cadastrados</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="categorias-item" class="content-area" style="display:none">
+                    <h2>Categorias de Itens</h2>
+                    <form id="categoriaForm" class="form-padrao">
+                        <div class="form-group">
+                            <label>Nome da Categoria</label>
+                            <input type="text" id="categoriaNome" required>
+                            <div class="input-error" id="categoriaNomeError"></div>
+                        </div>
+                        <button type="submit" class="btn-save">Adicionar Categoria</button>
+                    </form>
+                    <div style="margin-top: 30px;">
+                        <h3>Categorias Cadastradas</h3>
+                        <div class="client-list">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoriasTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venda -->
+        <section id="venda-section" class="section-content" style="display: none;">
+            <div class="sidebar">
+                <div class="sidebar-content">
+                    <a href="#vendas-lista" class="sidebar-item active" onclick="showSalesList(this); return false;">
+                        <i class='bx bx-shopping-bag'></i>
+                        Vendas Realizadas
+                    </a>
+                    <a href="#venda-nova" class="sidebar-item" onclick="showNewSale(this); return false;">
+                        <i class='bx bx-cart-add'></i>
+                        Nova Venda
+                    </a>
+                </div>
+            </div>
+            <div class="main-content shifted">
+                <div id="venda-nova" class="content-area" style="display: none;">
+                    <h2>Registrar Nova Venda</h2>
+                    <form id="vendaForm" class="form-padrao">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Cliente</label>
+                                <select id="vendaCliente" required></select>
+                                <div class="input-error" id="vendaClienteError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Funcionário</label>
+                                <select id="vendaFuncionario" required></select>
+                                <div class="input-error" id="vendaFuncionarioError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Data da Venda</label>
+                                <input type="text" id="vendaDataPreview" disabled value="Será preenchido automaticamente">
+                            </div>
+                        </div>
+
+                        <div class="sale-items-header">
+                            <h3>Itens da Venda</h3>
+                            <button type="button" id="addSaleItem" class="btn-secondary">
+                                <i class='bx bx-plus'></i> Adicionar Item
+                            </button>
+                        </div>
+
+                        <div class="sale-items" id="saleItemsContainer"></div>
+                        <div class="input-error" id="vendaItensError"></div>
+
+                        <div class="sale-total">
+                            Total estimado: <strong id="saleTotal">R$ 0,00</strong>
+                        </div>
+
+                        <button type="submit" class="btn-save">Salvar Venda</button>
+                    </form>
+                </div>
+
+                <div id="vendas-lista" class="content-area">
+                    <h2>Vendas Registradas</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Funcionário</th>
+                                <th>Total</th>
+                                <th>Itens</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendasTableBody">
+                            <tr>
+                                <td colspan="5">Nenhuma venda cadastrada até o momento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compra -->
+        <section id="compra-section" class="section-content" style="display: none;">
+            <div class="compra-page">
+                <h2><i class='bx bx-store'></i> Compra com Fornecedores</h2>
+                <p style="text-align:center;color:#6c757d;margin-bottom:1.5rem;">
+                    Selecione um fornecedor para ver o catálogo da categoria e adicionar itens ao carrinho.
+                </p>
+                <div id="compraFornecedoresList"></div>
+            </div>
+        </section>
+
+        <!-- Relatório -->
+        <section id="relatorio-section" class="section-content" style="display: none;">
+            <div class="sidebar">
+                <div class="sidebar-content">
+                    <a href="#relatorio-itens" class="sidebar-item active" onclick="switchContent('relatorio-itens', this)">
+                        <i class='bx bx-package'></i>
+                        Itens
+                    </a>
+                    <a href="#relatorio-clientes" class="sidebar-item" onclick="switchContent('relatorio-clientes', this)">
+                        <i class='bx bx-user'></i>
+                        Clientes
+                    </a>
+                    <a href="#relatorio-vendas" class="sidebar-item" onclick="switchContent('relatorio-vendas', this)">
+                        <i class='bx bx-shopping-bag'></i>
+                        Vendas
+                    </a>
+                    <a href="#relatorio-funcionarios" class="sidebar-item" onclick="switchContent('relatorio-funcionarios', this)">
+                        <i class='bx bx-id-card'></i>
+                        Funcionários
+                    </a>
+                    <a href="#relatorio-fornecedores" class="sidebar-item" onclick="switchContent('relatorio-fornecedores', this); loadFornecedorReport()">
+                        <i class='bx bx-building'></i>
+                        Fornecedores
+                    </a>
+                </div>
+            </div>
+            <div class="main-content shifted">
+                <div id="relatorio-itens" class="content-area">
+                    <div class="report-header">
+                        <div>
+                            <p class="report-label">Relatório / Itens</p>
+                            <h2>Filtros de Itens</h2>
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-secondary" id="exportItensPdf">
+                                <i class='bx bx-download'></i> Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <form id="filtroItensForm" class="filters-form">
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="filtroCategoriaItem">
+                                <option value="">Todas as categorias</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor mínimo (R$)</label>
+                            <input type="number" id="filtroValorMinItem" min="0" step="0.01" placeholder="0,00">
+                        </div>
+                        <div class="form-group">
+                            <label>Valor máximo (R$)</label>
+                            <input type="number" id="filtroValorMaxItem" min="0" step="0.01" placeholder="Sem limite">
+                        </div>
+                        <button type="submit" class="btn-save">Aplicar filtros</button>
+                    </form>
+                    <div class="report-results">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th class="text-right">Valor</th>
+                                    <th>Descrição</th>
+                                    <th class="text-right">Estoque</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioItensBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="relatorio-clientes" class="content-area" style="display:none">
+                    <div class="report-header">
+                        <div>
+                            <p class="report-label">Relatório / Clientes</p>
+                            <h2>Filtrar Clientes</h2>
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-secondary" id="exportClientesPdf">
+                                <i class='bx bx-download'></i> Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <form id="filtroClientesForm" class="filters-form">
+                        <div class="form-group">
+                            <label>Período de compra</label>
+                            <select id="filtroClientePeriodo">
+                                <option value="todos">Todos os clientes</option>
+                                <option value="semana">Compraram nesta semana</option>
+                                <option value="mes">Compraram nos últimos 30 dias</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Busca por nome</label>
+                            <input type="text" id="filtroClienteNome" placeholder="Digite parte do nome">
+                        </div>
+                        <button type="submit" class="btn-save">Aplicar filtros</button>
+                    </form>
+                    <div class="report-results">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>CPF</th>
+                                    <th>Telefone</th>
+                                    <th class="text-right">Total de compras no período</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioClientesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="relatorio-vendas" class="content-area" style="display:none">
+                    <div class="report-header">
+                        <div>
+                            <p class="report-label">Relatório / Vendas</p>
+                            <h2>Filtrar Vendas</h2>
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-secondary" id="exportVendasPdf">
+                                <i class='bx bx-download'></i> Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <form id="filtroVendasForm" class="filters-form">
+                        <div class="filters-grid">
+                            <div class="form-group">
+                                <label>Data inicial</label>
+                                <input type="date" id="filtroVendaDataInicio">
+                            </div>
+                            <div class="form-group">
+                                <label>Data final</label>
+                                <input type="date" id="filtroVendaDataFim">
+                            </div>
+                            <div class="form-group">
+                                <label>Valor mínimo (R$)</label>
+                                <input type="number" id="filtroVendaMinTotal" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Cliente</label>
+                                <input type="text" id="filtroVendaCliente" placeholder="Parte do nome">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-save">Aplicar filtros</button>
+                    </form>
+                    <div class="report-results">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Cliente</th>
+                                    <th>Funcionário</th>
+                                    <th class="text-right">Total</th>
+                                    <th>Itens</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioVendasBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="relatorio-funcionarios" class="content-area" style="display:none">
+                    <div class="report-header">
+                        <div>
+                            <p class="report-label">Relatório / Funcionários</p>
+                            <h2>Desempenho</h2>
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-secondary" id="exportFuncionariosPdf">
+                                <i class='bx bx-download'></i> Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <form id="filtroFuncionariosForm" class="filters-form">
+                        <div class="form-group">
+                            <label>Cargo</label>
+                            <input type="text" id="filtroFuncionarioCargo" placeholder="Ex.: Vendedor">
+                        </div>
+                        <div class="form-group">
+                            <label>Período</label>
+                            <select id="filtroFuncionarioPeriodo">
+                                <option value="todos">Todos</option>
+                                <option value="semana">Atenderam nesta semana</option>
+                                <option value="mes">Atenderam nos últimos 30 dias</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-save">Aplicar filtros</button>
+                    </form>
+                    <div class="report-results">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Cargo</th>
+                                    <th>Telefone</th>
+                                    <th class="text-right">Vendas no período</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioFuncionariosBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="relatorio-fornecedores" class="content-area" style="display:none">
+                    <div class="report-header">
+                        <div>
+                            <p class="report-label">Relatório / Fornecedores</p>
+                            <h2>Filtros de Fornecedores</h2>
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-secondary" id="exportFornecedoresPdf">
+                                <i class='bx bx-download'></i> Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <form id="filtroFornecedoresForm" class="filters-form">
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="filtroFornecedorTipo">
+                                <option value="">Todas</option>
+                                <option value="Comida">Comida</option>
+                                <option value="Bebida">Bebida</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Buscar fornecedor</label>
+                            <input type="text" id="filtroFornecedorNome" placeholder="Tipo de compra, CNPJ ou e-mail">
+                        </div>
+                        <div class="form-group">
+                            <label>Período de Compras</label>
+                            <select id="filtroFornecedorPeriodo">
+                                <option value="todos">Todos</option>
+                                <option value="1mes">Últimos 30 dias</option>
+                                <option value="3meses">Últimos 90 dias</option>
+                                <option value="6meses">Últimos 6 meses</option>
+                                <option value="1ano">Último ano</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-save">Aplicar filtros</button>
+                    </form>
+                    <div class="report-results">
+                        <table class="report-table-fornecedores">
+                            <thead>
+                                <tr>
+                                    <th>Categoria</th>
+                                    <th>CNPJ</th>
+                                    <th>Telefone</th>
+                                    <th>Email</th>
+                                    <th class="text-right">Compras 1M</th>
+                                    <th class="text-right">Compras 3M</th>
+                                    <th class="text-right">Compras 6M</th>
+                                    <th class="text-right">Compras 1A</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioFornecedoresBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Perfil -->
+    <div id="profileModal" class="profile-modal">
+        <div class="profile-content">
+            <span class="close-profile">&times;</span>
+            <h2>Usuário Conectado:</h2>
+            <div class="profile-info">
+                <div class="info-item">
+                    <i class='bx bx-user'></i>
+                    <p>Nome: <span id="profileName">Nome do Usuário</span></p>
+                </div>
+                <div class="info-item">
+                    <i class='bx bx-envelope'></i>
+                    <p>Email: <span id="profileEmail">usuario@email.com</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de edição genérica (clientes/funcionários) -->
+    <div id="editModal" class="profile-modal">
+        <div class="profile-content">
+            <span class="close-edit">&times;</span>
+            <h2 id="editModalTitle">Editar</h2>
+            <form id="editForm">
+                <!-- campos inseridos dinamicamente -->
+            </form>
+            <button id="editSaveBtn" type="button">OK</button>
+        </div>
+    </div>
+
+    <!-- Modal do carrinho de compras -->
+    <div id="cartModal" class="profile-modal">
+        <div class="profile-content">
+            <h2 style="margin-top:0;text-align:center;">Carrinho de Compras</h2>
+            <div id="cartModalBody">
+                <p style="text-align:center;color:#6c757d;">Seu carrinho está vazio.</p>
+            </div>
+            <p id="cartModalTotal" class="cart-total-row"></p>
+            <div style="text-align:center;margin-top:1rem;">
+                <button type="button" id="cartFinalizeBtn" class="btn-save" disabled>Finalizar compra</button>
+                <button type="button" id="cartCloseBtn" class="btn-secondary" style="margin-left:8px;">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de sessão idle -->
+    <div id="sessionIdleModal" class="profile-modal session-idle-modal" style="display:none;">
+        <div class="profile-content session-idle-content">
+            <p class="session-idle-message">Deseja continuar conectado?</p>
+            <div class="session-idle-actions">
+                <button type="button" id="sessionIdleYes" class="btn-save">Sim</button>
+                <button type="button" id="sessionIdleNo" class="btn-save session-idle-no">Não</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmação customizado -->
+    <div id="confirmModal" class="profile-modal">
+        <div class="profile-content" style="max-width:300px; text-align:center;">
+            <p id="confirmMessage" style="margin-bottom:16px;"></p>
+            <button id="confirmYes" class="btn-save" style="margin-right:8px;">Sim</button>
+            <button id="confirmNo" class="btn-save" style="background:#dc3545;">Não</button>
+        </div>
+    </div>
+
+    <script src="app-config.js"></script>
+    <script src="session-manager.js"></script>
+    <script src="purchase-cart.js"></script>
+    <script>
+        (function () {
+            const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || window.APP_CONFIG?.apiBaseUrl || 'http://localhost:5117/api').replace(/\/$/, '');
+            const authToken = localStorage.getItem('authToken');
+            if (!authToken) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            let sessionManager = null;
+            const state = {
+                clientes: [],
+                funcionarios: [],
+                fornecedores: [],
+                categorias: [],
+                itens: [],
+                comprasFornecedor: [],
+                vendas: []
+            };
+
+            const dom = {
+                clienteForm: document.getElementById('clienteForm'),
+                clienteTableBody: document.getElementById('clientTableBody'),
+                funcionarioForm: document.getElementById('funcionarioForm'),
+                funcionariosTable: document.getElementById('funcionariosTable'),
+                fornecedorForm: document.getElementById('fornecedorForm'),
+                fornecedoresTable: document.getElementById('fornecedoresTable'),
+                itemForm: document.getElementById('itemForm'),
+                itemTableBody: document.getElementById('itemTableBody'),
+                vendaForm: document.getElementById('vendaForm'),
+                vendaCliente: document.getElementById('vendaCliente'),
+                vendaFuncionario: document.getElementById('vendaFuncionario'),
+                vendaItensError: document.getElementById('vendaItensError'),
+                saleItemsContainer: document.getElementById('saleItemsContainer'),
+                saleTotal: document.getElementById('saleTotal'),
+                vendasTableBody: document.getElementById('vendasTableBody')
+            };
+
+            const reportDom = {
+                filtroItensForm: document.getElementById('filtroItensForm'),
+                filtroCategoriaItem: document.getElementById('filtroCategoriaItem'),
+                filtroValorMinItem: document.getElementById('filtroValorMinItem'),
+                filtroValorMaxItem: document.getElementById('filtroValorMaxItem'),
+                relatorioItensBody: document.getElementById('relatorioItensBody'),
+                exportItensPdf: document.getElementById('exportItensPdf'),
+
+                filtroClientesForm: document.getElementById('filtroClientesForm'),
+                filtroClientePeriodo: document.getElementById('filtroClientePeriodo'),
+                filtroClienteNome: document.getElementById('filtroClienteNome'),
+                relatorioClientesBody: document.getElementById('relatorioClientesBody'),
+                exportClientesPdf: document.getElementById('exportClientesPdf'),
+
+                filtroVendasForm: document.getElementById('filtroVendasForm'),
+                filtroVendaDataInicio: document.getElementById('filtroVendaDataInicio'),
+                filtroVendaDataFim: document.getElementById('filtroVendaDataFim'),
+                filtroVendaMinTotal: document.getElementById('filtroVendaMinTotal'),
+                filtroVendaCliente: document.getElementById('filtroVendaCliente'),
+                relatorioVendasBody: document.getElementById('relatorioVendasBody'),
+                exportVendasPdf: document.getElementById('exportVendasPdf'),
+
+                filtroFuncionariosForm: document.getElementById('filtroFuncionariosForm'),
+                filtroFuncionarioCargo: document.getElementById('filtroFuncionarioCargo'),
+                filtroFuncionarioPeriodo: document.getElementById('filtroFuncionarioPeriodo'),
+                relatorioFuncionariosBody: document.getElementById('relatorioFuncionariosBody'),
+                exportFuncionariosPdf: document.getElementById('exportFuncionariosPdf'),
+
+                filtroFornecedoresForm: document.getElementById('filtroFornecedoresForm'),
+                filtroFornecedorTipo: document.getElementById('filtroFornecedorTipo'),
+                filtroFornecedorNome: document.getElementById('filtroFornecedorNome'),
+                filtroFornecedorPeriodo: document.getElementById('filtroFornecedorPeriodo'),
+                relatorioFornecedoresBody: document.getElementById('relatorioFornecedoresBody'),
+                exportFornecedoresPdf: document.getElementById('exportFornecedoresPdf')
+            };
+
+            // navigation state helpers – must be defined before loadItems/loadClients etc.
+            const cadastrosState = { level1: null, content: null };
+            let itemsState = { content: null };
+
+            const pdfDependencyLoader = (() => {
+                const jsPdfSources = [
+                    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+                    'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+                ];
+
+                const autoTableSources = [
+                    'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',
+                    'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'
+                ];
+
+                let loadingPromise = null;
+
+                function injectScript(url) {
+                    return new Promise((resolve, reject) => {
+                        const script = document.createElement('script');
+                        script.src = url;
+                        script.defer = true;
+                        script.onload = () => resolve();
+                        script.onerror = () => {
+                            script.remove();
+                            reject(new Error(`Falha ao carregar ${url}`));
+                        };
+                        document.head.appendChild(script);
+                    });
+                }
+
+                async function loadSequential(urls) {
+                    for (const url of urls) {
+                        try {
+                            await injectScript(url);
+                            return;
+                        } catch (error) {
+                            console.warn(error.message);
+                        }
+                    }
+                    throw new Error('Não foi possível carregar as bibliotecas de exportação.');
+                }
+
+                async function ensureLoaded() {
+                    if (window.jspdf?.jsPDF?.API?.autoTable) return;
+                    if (!loadingPromise) {
+                        loadingPromise = (async () => {
+                            if (!window.jspdf?.jsPDF) await loadSequential(jsPdfSources);
+                            if (!window.jspdf?.jsPDF?.API?.autoTable) await loadSequential(autoTableSources);
+                        })();
+                    }
+                    return loadingPromise;
+                }
+
+                return { ensureLoaded };
+            })();
+
+            const profileBtn = document.getElementById('userProfileBtn');
+            const profileModal = document.getElementById('profileModal');
+            const closeProfile = document.querySelector('.close-profile');
+            const logoutBtn = document.querySelector('.logout');
+
+            const userData = JSON.parse(localStorage.getItem('userData')) || {
+                name: 'Usuário',
+                userEmail: 'usuario@email.com'
+            };
+
+            document.getElementById('profileName').textContent = userData.name;
+            document.getElementById('profileEmail').textContent = userData.userEmail;
+            document.querySelector('.user-name').textContent = userData.name;
+
+            profileBtn?.addEventListener('click', () => profileModal.style.display = 'block');
+            closeProfile?.addEventListener('click', () => profileModal.style.display = 'none');
+            window.addEventListener('click', (e) => {
+                if (e.target === profileModal) profileModal.style.display = 'none';
+            });
+            logoutBtn?.addEventListener('click', () => {
+                localStorage.removeItem('userData');
+                localStorage.removeItem('authToken');
+            });
+
+            async function refreshAuthToken() {
+                const token = localStorage.getItem('authToken');
+                if (!token) return false;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8',
+                            Authorization: `Bearer ${token}`
+                        }
+                    });
+                    if (!response.ok) return false;
+                    const payload = await response.json();
+                    if (payload?.token) {
+                        localStorage.setItem('authToken', payload.token);
+                        if (payload.nome || payload.email) {
+                            localStorage.setItem('userData', JSON.stringify({
+                                name: payload.nome,
+                                userEmail: payload.email
+                            }));
+                        }
+                        sessionManager?.touch();
+                        return true;
+                    }
+                } catch {
+                    return false;
+                }
+                return false;
+            }
+
+            async function ensureAuthBeforeMutation() {
+                if (!(await refreshAuthToken())) {
+                    throw new Error('Sessão expirada. Faça login novamente.');
+                }
+            }
+
+            async function request(path, options = {}) {
+                const { _authRetried, suppressLogoutOn401, ...fetchOptions } = options;
+                let response;
+                const token = localStorage.getItem('authToken');
+                try {
+                    response = await fetch(`${API_BASE_URL}${path}`, {
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8',
+                            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                            ...(fetchOptions.headers || {})
+                        },
+                        ...fetchOptions
+                    });
+                } catch (error) {
+                    throw new Error('Não foi possível conectar ao servidor.');
+                }
+
+                if (response.status === 401) {
+                    if (!_authRetried && await refreshAuthToken()) {
+                        return request(path, { ...options, _authRetried: true });
+                    }
+                    if (!suppressLogoutOn401) {
+                        localStorage.removeItem('authToken');
+                        localStorage.removeItem('userData');
+                        window.location.href = 'index.html';
+                    }
+                    throw new Error('Sessão expirada. Faça login novamente.');
+                }
+
+                let payload = null;
+                if (response.status !== 204) {
+                    try {
+                        payload = await response.json();
+                    } catch {
+                        payload = null;
+                    }
+                }
+
+                if (!response.ok) {
+                    throw new Error(payload?.erro || 'Falha ao processar a solicitação.');
+                }
+
+                sessionManager?.touch();
+                return payload;
+            }
+
+            async function logRelatorioConsulta(tipo, filtros, acao = 'Consultar') {
+                try {
+                    await request('/auditoria/relatorio', {
+                        method: 'POST',
+                        body: JSON.stringify({ tipo, filtros, acao })
+                    });
+                } catch {
+                    // auditoria não deve bloquear a UI
+                }
+            }
+
+            const exchangeRateText = document.getElementById('exchangeRateText');
+            const exchangeBanner = document.getElementById('exchangeBanner');
+
+            async function loadExchangeRate() {
+                if (!exchangeRateText) return;
+                try {
+                    const data = await request('/cambio/usd');
+                    const brlFormatted = new Intl.NumberFormat('pt-BR', {
+                        style: 'currency',
+                        currency: 'BRL'
+                    }).format(data.brlPerUsd);
+                    exchangeRateText.textContent = `$1,00 = ${brlFormatted}`;
+                    if (data.updatedAt && exchangeBanner) {
+                        exchangeBanner.title = `Cotação USD/BRL — atualizado em ${new Date(data.updatedAt).toLocaleString('pt-BR')}`;
+                    }
+                } catch {
+                    exchangeRateText.textContent = 'Cotação indisponível';
+                }
+            }
+
+            function escapeHtml(unsafe) {
+                return String(unsafe ?? '').replace(/[&<>"']/g, (m) =>
+                    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m] || m)
+                );
+            }
+
+            function formatCpf(value = '') {
+                const digits = String(value).replace(/\D/g, '').slice(0, 11);
+                return digits.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') || value;
+            }
+
+            function formatPhone(value = '') {
+                const digits = String(value).replace(/\D/g, '').slice(0, 11);
+                if (digits.length === 11) return digits.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                if (digits.length === 10) return digits.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+                if (digits.length > 6) return digits.replace(/(\d{2})(\d{4})(\d{1,4})/, '($1) $2-$3');
+                if (digits.length > 2) return digits.replace(/(\d{2})(\d{1,4})/, '($1) $2');
+                return digits;
+            }
+
+            function formatCurrency(value = 0) {
+                return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            }
+
+            function setInputError(id, message) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = message || '';
+            }
+
+            function showNotification(message, isSuccess = true) {
+                const toast = document.getElementById('notification-toast');
+                const messageEl = document.getElementById('notification-message');
+                if (!toast || !messageEl) return;
+                messageEl.textContent = message;
+                toast.className = 'notification-toast ' + (isSuccess ? 'success' : 'error');
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000);
+            }
+
+            function isValidDecimalValue(raw) {
+                const s = String(raw).trim().replace(',', '.');
+                if (!/^\d+(\.\d+)?$/.test(s)) return false;
+                const n = parseFloat(s);
+                return !isNaN(n) && n >= 0;
+            }
+
+            async function loadClients() {
+                // wrap request to keep current cms state
+                return preserveCadastros(async () => {
+                    state.clientes = await request('/clientes');
+                    renderClients();
+                    populateSelect(dom.vendaCliente, state.clientes, 'Selecione o cliente');
+                    refreshReports();
+                });
+            }
+
+            function renderClients() {
+                if (!dom.clienteTableBody) return;
+                dom.clienteTableBody.innerHTML = '';
+                if (!state.clientes.length) {
+                    dom.clienteTableBody.innerHTML = '<tr><td colspan="5">Nenhum cliente cadastrado.</td></tr>';
+                    return;
+                }
+
+                state.clientes.forEach((cliente) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${escapeHtml(cliente.nome)}</td>
+                        <td>${escapeHtml(formatCpf(cliente.cpf))}</td>
+                        <td>${escapeHtml(cliente.endereco)}</td>
+                        <td>${escapeHtml(formatPhone(cliente.telefone))}</td>
+                        <td class="action-icons">
+                            <button type="button" class="edit-btn" data-id="${cliente.id}"><i class='bx bx-pencil'></i></button>
+                            <button type="button" class="delete-btn" data-id="${cliente.id}"><i class='bx bx-trash'></i></button>
+                        </td>
+                    `;
+                    dom.clienteTableBody.appendChild(row);
+                });
+            }
+
+            async function loadFuncionarios() {
+                return preserveCadastros(async () => {
+                    state.funcionarios = await request('/funcionarios');
+                    renderFuncionarios();
+                    populateSelect(dom.vendaFuncionario, state.funcionarios, 'Selecione o funcionário');
+                    refreshReports();
+                });
+            }
+
+            function renderFuncionarios() {
+                if (!dom.funcionariosTable) return;
+                dom.funcionariosTable.innerHTML = '';
+                if (!state.funcionarios.length) {
+                    dom.funcionariosTable.innerHTML = '<tr><td colspan="5">Nenhum funcionário cadastrado.</td></tr>';
+                    return;
+                }
+
+                state.funcionarios.forEach((func) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(func.nome)}</td>
+                        <td>${escapeHtml(formatCpf(func.cpf))}</td>
+                        <td>${escapeHtml(func.cargo)}</td>
+                        <td>${escapeHtml(formatPhone(func.telefone))}</td>
+                        <td class="action-icons">
+                            <button type="button" class="edit-btn" data-id="${func.id}"><i class='bx bx-pencil'></i></button>
+                            <button type="button" class="delete-btn" data-id="${func.id}"><i class='bx bx-trash'></i></button>
+                        </td>
+                    `;
+                    dom.funcionariosTable.appendChild(tr);
+                });
+            }
+
+            async function loadFornecedores() {
+                return preserveCadastros(async () => {
+                    state.fornecedores = await request('/fornecedores');
+                    renderFornecedores();
+                    updateFornecedorFilterOptions();
+                });
+            }
+
+            function renderFornecedores() {
+                const fornecedoresTable = document.getElementById('fornecedoresTable');
+                if (!fornecedoresTable) return;
+                fornecedoresTable.innerHTML = '';
+                if (!state.fornecedores || !state.fornecedores.length) {
+                    fornecedoresTable.innerHTML = '<tr><td colspan="6">Nenhum fornecedor cadastrado.</td></tr>';
+                    return;
+                }
+
+                state.fornecedores.forEach((fornecedor) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(fornecedor.tipoCompra)}</td>
+                        <td>${escapeHtml(fornecedor.cnpj)}</td>
+                        <td>${escapeHtml(fornecedor.endereco)}</td>
+                        <td>${escapeHtml(formatPhone(fornecedor.telefone))}</td>
+                        <td>${escapeHtml(fornecedor.email)}</td>
+                        <td class="action-icons">
+                            <button type="button" class="edit-btn" data-id="${fornecedor.id}"><i class='bx bx-pencil'></i></button>
+                            <button type="button" class="delete-btn" data-id="${fornecedor.id}"><i class='bx bx-trash'></i></button>
+                        </td>
+                    `;
+                    dom.fornecedoresTable.appendChild(tr);
+                });
+            }
+
+            async function loadItems() {
+                const before = itemsState.content;
+                try {
+                    state.itens = await request('/itens');
+                    renderItems();
+                    renderEstoque();
+                    refreshSaleItemSelects();
+                    updateItemCategoryFilter();
+                    refreshReports();
+                    if (before) {
+                        const link = document.querySelector(`#item-section .sidebar-item[href="#${before}"]`);
+                        if (link) switchContent(before, link);
+                    }
+                } catch (error) {
+                    console.error(error);
+                    showNotification(error.message, false);
+                }
+            }
+
+            function isItemCatalogoFornecedor(item) {
+                const desc = (item.descricao || '').trim();
+                return desc.startsWith('Catálogo ');
+            }
+
+            function sameGuid(a, b) {
+                return String(a || '').toLowerCase() === String(b || '').toLowerCase();
+            }
+
+            function getItemCategoriaNome(item) {
+                if (item?.categoryId && state.categorias?.length) {
+                    const cat = state.categorias.find(c => sameGuid(c.id, item.categoryId));
+                    if (cat?.nome) return cat.nome;
+                }
+                const desc = (item?.descricao || '').trim();
+                const match = desc.match(/^Catálogo\s+(.+)$/i);
+                if (match) return match[1];
+                return '--';
+            }
+
+            function renderEstoque() {
+                const tbody = document.getElementById('estoqueTableBody');
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                const comEstoque = (state.itens || []).filter(i => Number(i.quantidadeEstoque) > 0);
+                if (!comEstoque.length) {
+                    tbody.innerHTML = '<tr><td colspan="5">Nenhum produto em estoque no momento.</td></tr>';
+                    return;
+                }
+                comEstoque.forEach((item) => {
+                    const categoriaNome = getItemCategoriaNome(item);
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(item.nome)}</td>
+                        <td>${escapeHtml(item.descricao)}</td>
+                        <td class="text-right">${formatCurrency(item.valorUnitario)}</td>
+                        <td>${escapeHtml(categoriaNome)}</td>
+                        <td class="text-right">${item.quantidadeEstoque}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function renderItems() {
+                if (!dom.itemTableBody) return;
+                dom.itemTableBody.innerHTML = '';
+                const itensCadastrados = (state.itens || []).filter(i => !isItemCatalogoFornecedor(i));
+                if (!itensCadastrados.length) {
+                    dom.itemTableBody.innerHTML = '<tr><td colspan="6">Nenhum item cadastrado manualmente.</td></tr>';
+                    return;
+                }
+
+                itensCadastrados.forEach((item) => {
+                    const tr = document.createElement('tr');
+                    const categoriaNome = getItemCategoriaNome(item);
+                    tr.innerHTML = `
+                        <td>${escapeHtml(item.nome)}</td>
+                        <td>${escapeHtml(item.descricao)}</td>
+                        <td class="text-right">${formatCurrency(item.valorUnitario)}</td>
+                        <td>${escapeHtml(categoriaNome)}</td>
+                        <td class="text-right">${item.quantidadeEstoque}</td>
+                        <td class="action-icons">
+                            <button type="button" class="edit-btn" data-id="${item.id}"><i class='bx bx-pencil'></i></button>
+                            <button type="button" class="delete-btn" data-id="${item.id}"><i class='bx bx-trash'></i></button>
+                        </td>
+                    `;
+                    dom.itemTableBody.appendChild(tr);
+                });
+            }
+
+            // funções de edição/deleção
+            // modal helper for editing records
+            const editModal = document.getElementById('editModal');
+            const editForm = document.getElementById('editForm');
+            const editModalTitle = document.getElementById('editModalTitle');
+            const editSaveBtn = document.getElementById('editSaveBtn');
+            const closeEdit = document.querySelector('.close-edit');
+            let currentEditResolve = null;
+
+            editForm?.addEventListener('submit', (e) => e.preventDefault());
+
+            function openEditModal(type, data) {
+                return new Promise((resolve, reject) => {
+                    editForm.innerHTML = '';
+                    if (type === 'cliente') {
+                        editModalTitle.textContent = 'Editar Cliente';
+                        editForm.innerHTML = `
+                <label>Nome completo:<input name="nome" type="text" value="${escapeHtml(data.nome)}" required></label>
+                <label>CPF:<input name="cpf" type="text" value="${escapeHtml(data.cpf)}" required></label>
+                <label>Endereço:<input name="endereco" type="text" value="${escapeHtml(data.endereco)}"></label>
+                <label>Telefone:<input name="telefone" type="text" value="${escapeHtml(data.telefone)}"></label>
+            `;
+                    } else if (type === 'funcionario') {
+                        editModalTitle.textContent = 'Editar Funcionário';
+                        editForm.innerHTML = `
+                <label>Nome completo:<input name="nome" type="text" value="${escapeHtml(data.nome)}" required></label>
+                <label>CPF:<input name="cpf" type="text" value="${escapeHtml(data.cpf)}" required></label>
+                <label>Cargo:<input name="cargo" type="text" value="${escapeHtml(data.cargo)}"></label>
+                <label>Telefone:<input name="telefone" type="text" value="${escapeHtml(data.telefone)}"></label>
+            `;
+                    } else if (type === 'fornecedor') {
+                        editModalTitle.textContent = 'Editar Fornecedor';
+                        editForm.innerHTML = `
+                <div class="form-group">
+                    <label for="edit-tipoCompra">Categoria</label>
+                    <select id="edit-tipoCompra" name="tipoCompra" required>
+                        <option value="">Selecione a categoria</option>
+                        <option value="Comida" ${data.tipoCompra === 'Comida' ? 'selected' : ''}>Comida</option>
+                        <option value="Bebida" ${data.tipoCompra === 'Bebida' ? 'selected' : ''}>Bebida</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-cnpj">CNPJ</label>
+                    <input id="edit-cnpj" name="cnpj" type="text" value="${escapeHtml(data.cnpj)}" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-endereco">Endereço</label>
+                    <input id="edit-endereco" name="endereco" type="text" value="${escapeHtml(data.endereco)}" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-telefone">Telefone</label>
+                    <input id="edit-telefone" name="telefone" type="text" value="${escapeHtml(data.telefone)}" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email</label>
+                    <input id="edit-email" name="email" type="email" value="${escapeHtml(data.email)}" required>
+                </div>
+            `;
+                    } else if (type === 'item') {
+                        editModalTitle.textContent = 'Editar Item';
+                        editForm.innerHTML = `
+                <label>Nome:<input name="nome" type="text" value="${escapeHtml(data.nome)}" required></label>
+                <label>Descrição:<input name="descricao" type="text" value="${escapeHtml(data.descricao)}" required></label>
+                <label>Valor Unitário:<input name="valorUnitario" type="number" step="0.01" value="${data.valorUnitario}" required></label>
+                <small class="field-hint">Informe apenas valores numéricos decimais (ex.: 10.50).</small>
+                <label>Quantidade em Estoque:<input name="quantidadeEstoque" type="number" value="${data.quantidadeEstoque}" required></label>
+            `;
+                    } else {
+                        return reject(new Error('Tipo desconhecido'));
+                    }
+
+                    currentEditResolve = resolve;
+                    editModal.style.display = 'block';
+                });
+            }
+
+            closeEdit.addEventListener('click', () => {
+                editModal.style.display = 'none';
+                if (currentEditResolve) currentEditResolve(null);
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === editModal) {
+                    editModal.style.display = 'none';
+                    if (currentEditResolve) currentEditResolve(null);
+                }
+            });
+
+            editSaveBtn.addEventListener('click', async () => {
+                const formData = new FormData(editForm);
+                const updated = Object.fromEntries(formData.entries());
+                const ok = await openConfirm('Tem certeza que deseja editar este registro?');
+                if (!ok) {
+                    return;
+                }
+                editModal.style.display = 'none';
+                if (currentEditResolve) currentEditResolve(updated);
+            });
+
+            async function editCliente(id) {
+                console.log('editCliente called', id);
+                const cliente = state.clientes.find(c => c.id === id);
+                if (!cliente) return;
+                const updated = await openEditModal('cliente', cliente);
+                if (!updated) return;
+                try {
+                    await ensureAuthBeforeMutation();
+                    await request(`/clientes/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            nome: updated.nome,
+                            cpf: updated.cpf.replace(/\D/g, ''),
+                            endereco: updated.endereco,
+                            telefone: updated.telefone.replace(/\D/g, '')
+                        })
+                    });
+                    await loadClients();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function deleteCliente(id) {
+                console.log('deleteCliente called', id);
+                const ok = await openConfirm('Tem certeza que deseja excluir este cliente?');
+                if (!ok) return;
+                try {
+                    await request(`/clientes/${id}`, { method: 'DELETE' });
+                    await loadClients();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function editFuncionario(id) {
+                console.log('editFuncionario called', id);
+                const f = state.funcionarios.find(f => f.id === id);
+                if (!f) return;
+                const updated = await openEditModal('funcionario', f);
+                if (!updated) return;
+                try {
+                    await ensureAuthBeforeMutation();
+                    await request(`/funcionarios/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            nome: updated.nome,
+                            cpf: updated.cpf.replace(/\D/g, ''),
+                            cargo: updated.cargo,
+                            telefone: updated.telefone.replace(/\D/g, '')
+                        })
+                    });
+                    await loadFuncionarios();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function deleteFuncionario(id) {
+                console.log('deleteFuncionario called', id);
+                const ok = await openConfirm('Tem certeza que deseja excluir este funcionário?');
+                if (!ok) return;
+                try {
+                    await request(`/funcionarios/${id}`, { method: 'DELETE' });
+                    await loadFuncionarios();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function editFornecedor(id) {
+                console.log('editFornecedor called', id);
+                const fornecedor = state.fornecedores.find(f => f.id === id);
+                if (!fornecedor) return;
+                const updated = await openEditModal('fornecedor', fornecedor);
+                if (!updated) return;
+                try {
+                    await ensureAuthBeforeMutation();
+                    await request(`/fornecedores/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            tipoCompra: updated.tipoCompra,
+                            cnpj: updated.cnpj.replace(/\D/g, ''),
+                            endereco: updated.endereco,
+                            telefone: updated.telefone.replace(/\D/g, ''),
+                            email: updated.email
+                        })
+                    });
+                    await loadFornecedores();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function deleteFornecedor(id) {
+                console.log('deleteFornecedor called', id);
+                const ok = await openConfirm('Tem certeza que deseja excluir este fornecedor?');
+                if (!ok) return;
+                try {
+                    await request(`/fornecedores/${id}`, { method: 'DELETE' });
+                    await loadFornecedores();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function editItem(id) {
+                console.log('editItem called', id);
+                const it = state.itens.find(i => i.id === id);
+                if (!it) return;
+                const updated = await openEditModal('item', it);
+                if (!updated) return;
+
+                const valorRaw = updated.valorUnitario;
+                if (!isValidDecimalValue(valorRaw)) {
+                    showNotification('O valor unitário deve ser um número decimal válido (ex.: 10.50).', false);
+                    return;
+                }
+                const valorUnitario = parseFloat(String(valorRaw).trim().replace(',', '.'));
+                const quantidadeEstoque = parseInt(updated.quantidadeEstoque, 10);
+                if (valorUnitario <= 0 || isNaN(quantidadeEstoque) || quantidadeEstoque < 0) {
+                    showNotification('Revise os campos do item antes de salvar. Verifique valor e quantidade.', false);
+                    return;
+                }
+
+                try {
+                    await ensureAuthBeforeMutation();
+                    await request(`/itens/${id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            nome: updated.nome,
+                            descricao: updated.descricao,
+                            categoryId: it.categoryId,
+                            valorUnitario,
+                            quantidadeEstoque
+                        })
+                    });
+                    await loadItems();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            async function deleteItem(id) {
+                console.log('deleteItem called', id);
+                const ok = await openConfirm('Tem certeza que deseja excluir este item?');
+                if (!ok) return;
+                try {
+                    await request(`/itens/${id}`, { method: 'DELETE' });
+                    await loadItems();
+                    showNotification('Ação realizada com sucesso', true);
+                } catch (e) { showNotification(e.message, false); }
+            }
+
+            // configuração dos subtabs de cadastros
+            // Global references for showLevel2 function
+            let globalLvl1Clients, globalLvl1Funcs, globalLvl1Fornec;
+            let globalLvl2ClientsMenu, globalLvl2FuncsMenu, globalLvl2FornecMenu;
+
+            function showLevel2(menu) {
+                // remember state
+                cadastrosState.level1 = menu;
+                cadastrosState.content = null;
+                
+                function hidePanel(el) {
+                    if (!el) return;
+                    el.classList.remove('show');
+                    function onEnd() {
+                        if (!el.classList.contains('show')) {
+                            el.style.display = 'none';
+                        }
+                        el.removeEventListener('transitionend', onEnd);
+                    }
+                    el.addEventListener('transitionend', onEnd);
+                }
+
+                // hide the other level2 panels
+                if (menu === 'clients') {
+                    hidePanel(globalLvl2FuncsMenu);
+                    hidePanel(globalLvl2FornecMenu);
+                } else if (menu === 'funcs') {
+                    hidePanel(globalLvl2ClientsMenu);
+                    hidePanel(globalLvl2FornecMenu);
+                } else if (menu === 'fornec') {
+                    hidePanel(globalLvl2ClientsMenu);
+                    hidePanel(globalLvl2FuncsMenu);
+                }
+
+                // clear active states on level1
+                globalLvl1Clients.classList.remove('active');
+                globalLvl1Funcs.classList.remove('active');
+                globalLvl1Fornec.classList.remove('active');
+
+                if (menu === 'clients') {
+                    globalLvl2ClientsMenu.style.display = 'block';
+                    requestAnimationFrame(() => globalLvl2ClientsMenu.classList.add('show'));
+                    globalLvl1Clients.classList.add('active');
+                }
+                if (menu === 'funcs') {
+                    globalLvl2FuncsMenu.style.display = 'block';
+                    requestAnimationFrame(() => globalLvl2FuncsMenu.classList.add('show'));
+                    globalLvl1Funcs.classList.add('active');
+                }
+                if (menu === 'fornec') {
+                    globalLvl2FornecMenu.style.display = 'block';
+                    requestAnimationFrame(() => globalLvl2FornecMenu.classList.add('show'));
+                    globalLvl1Fornec.classList.add('active');
+                }
+            }
+
+            function setupCadastrosSidebar() {
+                globalLvl1Clients = document.getElementById('cad-clients-link');
+                globalLvl1Funcs = document.getElementById('cad-funcs-link');
+                globalLvl1Fornec = document.getElementById('cad-fornec-link');
+                globalLvl2ClientsMenu = document.getElementById('cad-clients-menu');
+                globalLvl2FuncsMenu = document.getElementById('cad-funcs-menu');
+                globalLvl2FornecMenu = document.getElementById('cad-fornec-menu');
+                const backBtns = document.querySelectorAll('#cadastros-section .back-arrow');
+
+                globalLvl1Clients.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showLevel2('clients');
+                    loadClients();
+                });
+                globalLvl1Funcs.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showLevel2('funcs');
+                    loadFuncionarios();
+                });
+                globalLvl1Fornec.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showLevel2('fornec');
+                    loadFornecedores();
+                });
+
+                backBtns.forEach(btn => btn.addEventListener('click', () => {
+                    const parent = btn.closest('.sidebar-content');
+                    parent.classList.remove('show');
+                    parent.addEventListener('transitionend', () => parent.style.display = 'none', { once: true });
+                    cadastrosState.level1 = null;
+                    cadastrosState.content = null;
+                }));
+            }
+
+            // helper to keep the cadastros view when reloading data
+            async function preserveCadastros(fn) {
+                const beforeContent = cadastrosState.content;
+                const beforeLevel1 = cadastrosState.level1;
+                const result = await fn();
+                if (beforeLevel1) {
+                    let linkId;
+                    if (beforeLevel1 === 'clients') linkId = 'cad-clients-link';
+                    else if (beforeLevel1 === 'funcs') linkId = 'cad-funcs-link';
+                    else if (beforeLevel1 === 'fornec') linkId = 'cad-fornec-link';
+                    const lvl1link = document.getElementById(linkId);
+                    if (lvl1link) showLevel2(beforeLevel1);
+                }
+                if (beforeContent) {
+                    const link = document.querySelector(`#cadastros-section .sidebar-item[href="#${beforeContent}"]`);
+                    if (link) switchContent(beforeContent, link);
+                }
+                return result;
+            }
+
+            // confirmation modal helper
+            const confirmModal = document.getElementById('confirmModal');
+            const confirmMessageEl = document.getElementById('confirmMessage');
+            const confirmYes = document.getElementById('confirmYes');
+            const confirmNo = document.getElementById('confirmNo');
+            function openConfirm(message) {
+                return new Promise(resolve => {
+                    confirmMessageEl.textContent = message;
+                    confirmModal.style.display = 'block';
+                    function cleanup(val) {
+                        confirmModal.style.display = 'none';
+                        confirmYes.removeEventListener('click', yesHandler);
+                        confirmNo.removeEventListener('click', noHandler);
+                        window.removeEventListener('click', outsideHandler);
+                        resolve(val);
+                    }
+                    function yesHandler() { cleanup(true); }
+                    function noHandler() { cleanup(false); }
+                    function outsideHandler(e) {
+                        if (e.target === confirmModal) cleanup(false);
+                    }
+                    confirmYes.addEventListener('click', yesHandler);
+                    confirmNo.addEventListener('click', noHandler);
+                    window.addEventListener('click', outsideHandler);
+                });
+            }
+
+
+            async function loadVendas() {
+                try {
+                    state.vendas = await request('/vendas');
+                    renderVendas();
+                    refreshReports();
+                } catch (error) {
+                    console.error(error);
+                    showNotification(error.message, false);
+                }
+            }
+
+            function renderVendas() {
+                if (!dom.vendasTableBody) return;
+                dom.vendasTableBody.innerHTML = '';
+                if (!state.vendas.length) {
+                    dom.vendasTableBody.innerHTML = '<tr><td colspan="5">Nenhuma venda cadastrada até o momento.</td></tr>';
+                    return;
+                }
+
+                state.vendas.forEach((venda) => {
+                    const itensMarkup = (venda.itens || [])
+                        .map(item => `<span class="badge">${escapeHtml(item.nomeProduto)} • ${item.quantidade} un • ${formatCurrency(item.valorUnitario)}</span>`)
+                        .join('');
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${new Date(venda.dataEmissao).toLocaleString('pt-BR')}</td>
+                        <td>${escapeHtml(venda.cliente?.nome || '')}</td>
+                        <td>${escapeHtml(venda.funcionario?.nome || '')}</td>
+                        <td class="text-right">${formatCurrency(venda.total ?? (venda.itens || []).reduce((sum, item) => sum + (item.valorUnitario * item.quantidade), 0))}</td>
+                        <td>${itensMarkup || '--'}</td>
+                    `;
+                    dom.vendasTableBody.appendChild(tr);
+                });
+            }
+
+            function setupTableActions() {
+                // delegate clicks from table bodies to central handlers
+                const clientBody = document.getElementById('clientTableBody');
+                clientBody?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+                    if (!id) return;
+                    if (btn.classList.contains('edit-btn')) editCliente(id);
+                    if (btn.classList.contains('delete-btn')) deleteCliente(id);
+                });
+                const funcBody = document.getElementById('funcionariosTable');
+                funcBody?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+                    if (!id) return;
+                    if (btn.classList.contains('edit-btn')) editFuncionario(id);
+                    if (btn.classList.contains('delete-btn')) deleteFuncionario(id);
+                });
+                const fornecedoresBody = document.getElementById('fornecedoresTable');
+                fornecedoresBody?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+                    if (!id) return;
+                    if (btn.classList.contains('edit-btn')) editFornecedor(id);
+                    if (btn.classList.contains('delete-btn')) deleteFornecedor(id);
+                });
+                const itemBody = document.getElementById('itemTableBody');
+                itemBody?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+                    if (!id) return;
+                    if (btn.classList.contains('edit-btn')) editItem(id);
+                    if (btn.classList.contains('delete-btn')) deleteItem(id);
+                });
+                const categoriasBody = document.getElementById('categoriasTableBody');
+                categoriasBody?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button.delete-btn');
+                    if (!btn?.dataset.id) return;
+                    deleteCategoria(btn.dataset.id);
+                });
+            }
+
+            function updateItemCategoryFilter() {
+                if (!reportDom.filtroCategoriaItem || !state.categorias) return;
+                const currentValue = reportDom.filtroCategoriaItem.value;
+
+                reportDom.filtroCategoriaItem.innerHTML = '<option value="">Todas as categorias</option>';
+                state.categorias.forEach((categoria) => {
+                    const option = document.createElement('option');
+                    option.value = categoria.id;
+                    option.textContent = categoria.nome;
+                    reportDom.filtroCategoriaItem.appendChild(option);
+                });
+
+                if (state.categorias.some(cat => cat.id === currentValue)) {
+                    reportDom.filtroCategoriaItem.value = currentValue;
+                }
+            }
+
+            function getVendaTotal(venda) {
+                if (!venda) return 0;
+                if (typeof venda.total === 'number') return venda.total;
+                return (venda.itens || []).reduce((sum, item) => sum + (item.valorUnitario * item.quantidade), 0);
+            }
+
+            function getPeriodStart(period) {
+                if (period === 'semana') {
+                    const date = new Date();
+                    date.setDate(date.getDate() - 7);
+                    return date;
+                }
+                if (period === 'mes') {
+                    const date = new Date();
+                    date.setDate(date.getDate() - 30);
+                    return date;
+                }
+                return null;
+            }
+
+            function filterVendasByPeriod(period) {
+                if (!state.vendas.length || period === 'todos' || !period) return [...state.vendas];
+                const limitDate = getPeriodStart(period);
+                if (!limitDate) return [...state.vendas];
+                return state.vendas.filter(venda => {
+                    const vendaDate = new Date(venda.dataEmissao);
+                    return vendaDate >= limitDate;
+                });
+            }
+
+            function getFilteredItensReport() {
+                const categoryId = (reportDom.filtroCategoriaItem?.value || '');
+                const valorMin = parseFloat(reportDom.filtroValorMinItem?.value ?? '');
+                const valorMax = parseFloat(reportDom.filtroValorMaxItem?.value ?? '');
+
+                return state.itens.filter(item => {
+                    if (categoryId && item.categoryId !== categoryId) return false;
+                    if (!Number.isNaN(valorMin) && item.valorUnitario < valorMin) return false;
+                    if (!Number.isNaN(valorMax) && item.valorUnitario > valorMax) return false;
+                    return true;
+                });
+            }
+
+            function getFilteredClientesReport() {
+                const periodo = reportDom.filtroClientePeriodo?.value || 'todos';
+                const nomeBusca = (reportDom.filtroClienteNome?.value || '').toLowerCase();
+                const vendasFiltradas = filterVendasByPeriod(periodo);
+
+                return state.clientes
+                    .map(cliente => {
+                        const compras = vendasFiltradas.filter(v => v.cliente?.id === cliente.id);
+                        const total = compras.reduce((sum, venda) => sum + getVendaTotal(venda), 0);
+                        return {
+                            ...cliente,
+                            quantidadeCompras: compras.length,
+                            totalCompras: total
+                        };
+                    })
+                    .filter(cliente => {
+                        if (periodo !== 'todos' && cliente.quantidadeCompras === 0) return false;
+                        if (nomeBusca && !cliente.nome?.toLowerCase().includes(nomeBusca)) return false;
+                        return true;
+                    });
+            }
+
+            function getFilteredVendasReport() {
+                const dataInicio = reportDom.filtroVendaDataInicio?.value ? new Date(`${reportDom.filtroVendaDataInicio.value}T00:00:00`) : null;
+                const dataFim = reportDom.filtroVendaDataFim?.value ? new Date(`${reportDom.filtroVendaDataFim.value}T23:59:59`) : null;
+                const valorMin = parseFloat(reportDom.filtroVendaMinTotal?.value ?? '');
+                const clienteBusca = (reportDom.filtroVendaCliente?.value || '').toLowerCase();
+
+                return state.vendas.filter(venda => {
+                    const vendaDate = new Date(venda.dataEmissao);
+                    const total = getVendaTotal(venda);
+                    if (dataInicio && vendaDate < dataInicio) return false;
+                    if (dataFim && vendaDate > dataFim) return false;
+                    if (!Number.isNaN(valorMin) && total < valorMin) return false;
+                    if (clienteBusca && !(venda.cliente?.nome || '').toLowerCase().includes(clienteBusca)) return false;
+                    return true;
+                });
+            }
+
+            function getFilteredFuncionariosReport() {
+                const periodo = reportDom.filtroFuncionarioPeriodo?.value || 'todos';
+                const cargoBusca = (reportDom.filtroFuncionarioCargo?.value || '').toLowerCase();
+                const vendasFiltradas = filterVendasByPeriod(periodo);
+
+                return state.funcionarios
+                    .map(funcionario => {
+                        const vendasDoFuncionario = vendasFiltradas.filter(v => v.funcionario?.id === funcionario.id);
+                        return {
+                            ...funcionario,
+                            vendasNoPeriodo: vendasDoFuncionario.length
+                        };
+                    })
+                    .filter(funcionario => {
+                        if (cargoBusca && !(funcionario.cargo || '').toLowerCase().includes(cargoBusca)) return false;
+                        if (periodo !== 'todos' && funcionario.vendasNoPeriodo === 0) return false;
+                        return true;
+                    });
+            }
+
+            function getPeriodStart(period) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                switch (period) {
+                    case '1mes': return new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+                    case '3meses': return new Date(today.getTime() - 90 * 24 * 60 * 60 * 1000);
+                    case '6meses': return new Date(today.getTime() - 180 * 24 * 60 * 60 * 1000);
+                    case '1ano': return new Date(today.getTime() - 365 * 24 * 60 * 60 * 1000);
+                    default: return new Date(0);
+                }
+            }
+
+            function countComprasFornecedorInPeriod(fornecedorId, startDate) {
+                return (state.comprasFornecedor || []).filter(compra => {
+                    if (!sameGuid(compra.fornecedorId, fornecedorId)) return false;
+                    const dataCompra = new Date(compra.dataCompra);
+                    if (Number.isNaN(dataCompra.getTime())) return false;
+                    return dataCompra >= startDate;
+                }).length;
+            }
+
+            function getFilteredFornecedoresReport() {
+                const tipo = (reportDom.filtroFornecedorTipo?.value || '').toLowerCase();
+                const nome = (reportDom.filtroFornecedorNome?.value || '').toLowerCase();
+                const periodo = reportDom.filtroFornecedorPeriodo?.value || 'todos';
+
+                return state.fornecedores
+                    .map(fornecedor => {
+                        const periodStart = getPeriodStart(periodo);
+                        return {
+                            ...fornecedor,
+                            compras1mes: countComprasFornecedorInPeriod(fornecedor.id, getPeriodStart('1mes')),
+                            compras3meses: countComprasFornecedorInPeriod(fornecedor.id, getPeriodStart('3meses')),
+                            compras6meses: countComprasFornecedorInPeriod(fornecedor.id, getPeriodStart('6meses')),
+                            compras1ano: countComprasFornecedorInPeriod(fornecedor.id, getPeriodStart('1ano'))
+                        };
+                    })
+                    .filter(fornecedor => {
+                        if (tipo && (fornecedor.tipoCompra || '').toLowerCase() !== tipo) return false;
+                        if (nome) {
+                            const busca = [
+                                fornecedor.tipoCompra,
+                                fornecedor.cnpj,
+                                fornecedor.email
+                            ].map(v => (v || '').toLowerCase()).join(' ');
+                            if (!busca.includes(nome)) return false;
+                        }
+                        return true;
+                    });
+            }
+
+            async function loadFornecedorReport() {
+                try {
+                    if (!state.fornecedores?.length) {
+                        state.fornecedores = await request('/fornecedores');
+                    }
+                    state.comprasFornecedor = await request('/compras-fornecedor');
+                    updateFornecedorFilterOptions();
+                    renderRelatorioFornecedores();
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+            function updateFornecedorFilterOptions() {
+                if (!reportDom.filtroFornecedorTipo) return;
+                const tipos = Array.from(new Set(
+                    state.fornecedores
+                        .map(f => f.tipoCompra)
+                        .filter(Boolean)
+                ))
+                    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+                const currentValue = reportDom.filtroFornecedorTipo.value;
+                reportDom.filtroFornecedorTipo.innerHTML = '<option value="">Todos os tipos</option>';
+                tipos.forEach(tipo => {
+                    const option = document.createElement('option');
+                    option.value = tipo.toLowerCase();
+                    option.textContent = tipo;
+                    reportDom.filtroFornecedorTipo.appendChild(option);
+                });
+
+                if (tipos.some(t => t.toLowerCase() === currentValue)) {
+                    reportDom.filtroFornecedorTipo.value = currentValue;
+                }
+            }
+
+            function renderRelatorioFornecedores() {
+                if (!reportDom.relatorioFornecedoresBody) return;
+                const fornecedores = getFilteredFornecedoresReport();
+                reportDom.relatorioFornecedoresBody.innerHTML = '';
+                if (!fornecedores.length) {
+                    reportDom.relatorioFornecedoresBody.innerHTML = '<tr><td colspan="8">Nenhum fornecedor encontrado com os filtros selecionados.</td></tr>';
+                    return;
+                }
+
+                fornecedores.forEach(fornecedor => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(fornecedor.tipoCompra || '')}</td>
+                        <td>${escapeHtml(fornecedor.cnpj || '')}</td>
+                        <td>${escapeHtml(formatPhone(fornecedor.telefone))}</td>
+                        <td>${escapeHtml(fornecedor.email || '')}</td>
+                        <td class="text-right">${fornecedor.compras1mes}</td>
+                        <td class="text-right">${fornecedor.compras3meses}</td>
+                        <td class="text-right">${fornecedor.compras6meses}</td>
+                        <td class="text-right">${fornecedor.compras1ano}</td>
+                    `;
+                    reportDom.relatorioFornecedoresBody.appendChild(tr);
+                });
+            }
+
+            function renderRelatorioItens() {
+                if (!reportDom.relatorioItensBody) return;
+                const itens = getFilteredItensReport();
+                reportDom.relatorioItensBody.innerHTML = '';
+                if (!itens.length) {
+                    reportDom.relatorioItensBody.innerHTML = '<tr><td colspan="5">Nenhum item encontrado com os filtros selecionados.</td></tr>';
+                    return;
+                }
+
+                itens.forEach(item => {
+                    const tr = document.createElement('tr');
+                    const categoriaNome = getItemCategoriaNome(item);
+                    tr.innerHTML = `
+                        <td>${escapeHtml(item.nome)}</td>
+                        <td>${escapeHtml(categoriaNome)}</td>
+                        <td class="text-right">${formatCurrency(item.valorUnitario)}</td>
+                        <td>${escapeHtml(item.descricao ?? '')}</td>
+                        <td class="text-right">${item.quantidadeEstoque}</td>
+                    `;
+                    reportDom.relatorioItensBody.appendChild(tr);
+                });
+            }
+
+            function renderRelatorioClientes() {
+                if (!reportDom.relatorioClientesBody) return;
+                const clientes = getFilteredClientesReport();
+                reportDom.relatorioClientesBody.innerHTML = '';
+                if (!clientes.length) {
+                    reportDom.relatorioClientesBody.innerHTML = '<tr><td colspan="4">Nenhum cliente atende aos critérios selecionados.</td></tr>';
+                    return;
+                }
+
+                clientes.forEach(cliente => {
+                    const totalTexto = cliente.quantidadeCompras
+                        ? `${formatCurrency(cliente.totalCompras)} (${cliente.quantidadeCompras} venda${cliente.quantidadeCompras > 1 ? 's' : ''})`
+                        : 'Sem compras no período';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(cliente.nome)}</td>
+                        <td>${escapeHtml(formatCpf(cliente.cpf))}</td>
+                        <td>${escapeHtml(formatPhone(cliente.telefone))}</td>
+                        <td class="text-right">${totalTexto}</td>
+                    `;
+                    reportDom.relatorioClientesBody.appendChild(tr);
+                });
+            }
+
+            function renderRelatorioVendas() {
+                if (!reportDom.relatorioVendasBody) return;
+                const vendas = getFilteredVendasReport();
+                reportDom.relatorioVendasBody.innerHTML = '';
+                if (!vendas.length) {
+                    reportDom.relatorioVendasBody.innerHTML = '<tr><td colspan="5">Nenhuma venda encontrada para o filtro informado.</td></tr>';
+                    return;
+                }
+
+                vendas.forEach(venda => {
+                    const itensMarkup = (venda.itens || [])
+                        .map(item => `<span class="badge">${escapeHtml(item.nomeProduto)} • ${item.quantidade} un • ${formatCurrency(item.valorUnitario)}</span>`)
+                        .join('');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${new Date(venda.dataEmissao).toLocaleString('pt-BR')}</td>
+                        <td>${escapeHtml(venda.cliente?.nome || '')}</td>
+                        <td>${escapeHtml(venda.funcionario?.nome || '')}</td>
+                        <td class="text-right">${formatCurrency(getVendaTotal(venda))}</td>
+                        <td>${itensMarkup || '--'}</td>
+                    `;
+                    reportDom.relatorioVendasBody.appendChild(tr);
+                });
+            }
+
+            function renderRelatorioFuncionarios() {
+                if (!reportDom.relatorioFuncionariosBody) return;
+                const funcionarios = getFilteredFuncionariosReport();
+                reportDom.relatorioFuncionariosBody.innerHTML = '';
+                if (!funcionarios.length) {
+                    reportDom.relatorioFuncionariosBody.innerHTML = '<tr><td colspan="4">Nenhum funcionário encontrado para o filtro.</td></tr>';
+                    return;
+                }
+
+                funcionarios.forEach(funcionario => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(funcionario.nome)}</td>
+                        <td>${escapeHtml(funcionario.cargo || '--')}</td>
+                        <td>${escapeHtml(formatPhone(funcionario.telefone))}</td>
+                        <td class="text-right">${funcionario.vendasNoPeriodo} venda${funcionario.vendasNoPeriodo === 1 ? '' : 's'}</td>
+                    `;
+                    reportDom.relatorioFuncionariosBody.appendChild(tr);
+                });
+            }
+
+            function refreshReports() {
+                renderRelatorioItens();
+                renderRelatorioClientes();
+                renderRelatorioVendas();
+                renderRelatorioFuncionarios();
+                renderRelatorioFornecedores();
+            }
+
+            const reportBuilders = {
+                itens: () => {
+                    const itens = getFilteredItensReport();
+                    const totalValor = itens.reduce((sum, item) => sum + Number(item.valorUnitario || 0), 0);
+                    return {
+                        title: 'Relatório de Itens',
+                        subtitle: 'Dados gerados a partir dos filtros aplicados na tela de relatórios.',
+                        headers: ['Nome', 'Categoria', 'Valor Unitário', 'Descrição', 'Estoque'],
+                        rows: itens.map(item => {
+                            const categoriaNome = state.categorias?.find(c => c.id === item.categoryId)?.nome || '--';
+                            return [
+                                item.nome || '--',
+                                categoriaNome,
+                                formatCurrency(item.valorUnitario),
+                                item.descricao || '--',
+                                String(item.quantidadeEstoque ?? '--')
+                            ];
+                        }),
+                        summary: [
+                            `Itens listados: ${itens.length}`,
+                            `Valor total estimado: ${formatCurrency(totalValor)}`
+                        ],
+                        emptyMessage: 'Nenhum item encontrado com os filtros selecionados.'
+                    };
+                },
+                clientes: () => {
+                    const clientes = getFilteredClientesReport();
+                    const totalCompras = clientes.reduce((sum, cliente) => sum + Number(cliente.totalCompras || 0), 0);
+                    return {
+                        title: 'Relatório de Clientes',
+                        subtitle: 'Compras consolidadas conforme filtro selecionado.',
+                        headers: ['Nome', 'CPF', 'Telefone', 'Compras no período'],
+                        rows: clientes.map(cliente => ([
+                            cliente.nome || '--',
+                            formatCpf(cliente.cpf),
+                            formatPhone(cliente.telefone),
+                            cliente.quantidadeCompras
+                                ? `${formatCurrency(cliente.totalCompras)} (${cliente.quantidadeCompras} venda${cliente.quantidadeCompras > 1 ? 's' : ''})`
+                                : 'Sem compras no período'
+                        ])),
+                        summary: [
+                            `Clientes listados: ${clientes.length}`,
+                            `Volume financeiro acumulado: ${formatCurrency(totalCompras)}`
+                        ],
+                        emptyMessage: 'Nenhum cliente atende aos critérios selecionados.'
+                    };
+                },
+                vendas: () => {
+                    const vendas = getFilteredVendasReport();
+                    const totalVendas = vendas.reduce((sum, venda) => sum + getVendaTotal(venda), 0);
+                    return {
+                        title: 'Relatório de Vendas',
+                        subtitle: 'Vendas emitidas conforme filtros escolhidos.',
+                        headers: ['Data', 'Cliente', 'Funcionário', 'Total', 'Itens'],
+                        rows: vendas.map(venda => ([
+                            new Date(venda.dataEmissao).toLocaleString('pt-BR'),
+                            venda.cliente?.nome || '--',
+                            venda.funcionario?.nome || '--',
+                            formatCurrency(getVendaTotal(venda)),
+                            (venda.itens || []).map(item => `${item.nomeProduto} • ${item.quantidade} un • ${formatCurrency(item.valorUnitario)}`).join('\n') || '--'
+                        ])),
+                        summary: [
+                            `Vendas listadas: ${vendas.length}`,
+                            `Faturamento total: ${formatCurrency(totalVendas)}`
+                        ],
+                        emptyMessage: 'Nenhuma venda encontrada para o filtro informado.'
+                    };
+                },
+                funcionarios: () => {
+                    const funcionarios = getFilteredFuncionariosReport();
+                    const totalVendas = funcionarios.reduce((sum, func) => sum + Number(func.vendasNoPeriodo || 0), 0);
+                    return {
+                        title: 'Relatório de Funcionários',
+                        subtitle: 'Indicadores por funcionário considerando o período filtrado.',
+                        headers: ['Nome', 'Cargo', 'Telefone', 'Vendas no período'],
+                        rows: funcionarios.map(funcionario => ([
+                            funcionario.nome || '--',
+                            funcionario.cargo || '--',
+                            formatPhone(funcionario.telefone),
+                            `${funcionario.vendasNoPeriodo} venda${funcionario.vendasNoPeriodo === 1 ? '' : 's'}`
+                        ])),
+                        summary: [
+                            `Funcionários listados: ${funcionarios.length}`,
+                            `Total de vendas atribuídas: ${totalVendas}`
+                        ],
+                        emptyMessage: 'Nenhum funcionário encontrado para o filtro.'
+                    };
+                },
+                fornecedores: () => {
+                    const fornecedores = getFilteredFornecedoresReport();
+                    const totalCompras = fornecedores.reduce((sum, f) => sum + Number(f.compras1ano || 0), 0);
+                    return {
+                        title: 'Relatório de Fornecedores',
+                        subtitle: 'Histórico de compras conforme filtros selecionados.',
+                        headers: ['Tipo de Compra', 'CNPJ', 'Telefone', 'Email', 'Compras 1M', 'Compras 3M', 'Compras 6M', 'Compras 1A'],
+                        rows: fornecedores.map(fornecedor => ([
+                            fornecedor.tipoCompra || '--',
+                            fornecedor.cnpj || '--',
+                            formatPhone(fornecedor.telefone),
+                            fornecedor.email || '--',
+                            String(fornecedor.compras1mes ?? 0),
+                            String(fornecedor.compras3meses ?? 0),
+                            String(fornecedor.compras6meses ?? 0),
+                            String(fornecedor.compras1ano ?? 0)
+                        ])),
+                        summary: [
+                            `Fornecedores listados: ${fornecedores.length}`,
+                            `Total de compras (último ano): ${totalCompras}`
+                        ],
+                        emptyMessage: 'Nenhum fornecedor encontrado com os filtros selecionados.'
+                    };
+                }
+            };
+
+            async function exportReportToPdf(reportType) {
+                const builder = reportBuilders[reportType];
+                if (!builder) {
+                    showNotification('Relatório não encontrado.', false);
+                    return;
+                }
+
+                try {
+                    await logRelatorioConsulta(reportType, {}, 'Exportar');
+                } catch {
+                    // auditoria não deve bloquear exportação
+                }
+
+                const { title, subtitle, headers, rows, summary, emptyMessage } = builder();
+
+                try {
+                    await pdfDependencyLoader.ensureLoaded();
+                } catch (error) {
+                    console.error(error);
+                    showNotification('Não foi possível carregar os recursos para exportação em PDF.', false);
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'pt', 'a4');
+                const marginLeft = 40;
+
+                pdf.setFontSize(16);
+                pdf.text(title, marginLeft, 40);
+                pdf.setFontSize(10);
+                pdf.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, marginLeft, 58);
+                if (subtitle) {
+                    pdf.text(subtitle, marginLeft, 72);
+                }
+
+                let tableStartY = subtitle ? 90 : 80;
+
+                if (rows.length) {
+                    pdf.autoTable({
+                        startY: tableStartY,
+                        head: [headers],
+                        body: rows,
+                        styles: { fontSize: 10, cellPadding: 6, valign: 'middle' },
+                        headStyles: { fillColor: [32, 63, 95], textColor: 255 },
+                        alternateRowStyles: { fillColor: [245, 247, 249] },
+                        tableLineColor: [200, 200, 200],
+                        tableLineWidth: 0.1
+                    });
+                    tableStartY = pdf.lastAutoTable.finalY + 20;
+                } else {
+                    pdf.setFontSize(12);
+                    pdf.text(emptyMessage || 'Não há registros para os filtros aplicados.', marginLeft, tableStartY);
+                    tableStartY += 20;
+                }
+
+                if (summary?.length) {
+                    pdf.setFontSize(12);
+                    pdf.text('Resumo:', marginLeft, tableStartY);
+                    pdf.setFontSize(11);
+                    summary.forEach((line, index) => {
+                        pdf.text(`• ${line}`, marginLeft, tableStartY + 18 + (index * 16));
+                    });
+                }
+
+                const safeTitle = title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_');
+                pdf.save(`${safeTitle}_${new Date().toISOString().slice(0,10)}.pdf`);
+            }
+
+            function setupReportSection() {
+                reportDom.filtroItensForm?.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    await logRelatorioConsulta('itens', {
+                        categoria: reportDom.filtroCategoriaItem?.value,
+                        valorMin: reportDom.filtroValorMinItem?.value,
+                        valorMax: reportDom.filtroValorMaxItem?.value
+                    });
+                    renderRelatorioItens();
+                });
+                reportDom.filtroClientesForm?.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    await logRelatorioConsulta('clientes', {
+                        periodo: reportDom.filtroClientePeriodo?.value,
+                        nome: reportDom.filtroClienteNome?.value
+                    });
+                    renderRelatorioClientes();
+                });
+                reportDom.filtroVendasForm?.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    await logRelatorioConsulta('vendas', {
+                        dataInicio: reportDom.filtroVendaDataInicio?.value,
+                        dataFim: reportDom.filtroVendaDataFim?.value,
+                        minTotal: reportDom.filtroVendaMinTotal?.value,
+                        cliente: reportDom.filtroVendaCliente?.value
+                    });
+                    renderRelatorioVendas();
+                });
+                reportDom.filtroFuncionariosForm?.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    await logRelatorioConsulta('funcionarios', {
+                        cargo: reportDom.filtroFuncionarioCargo?.value,
+                        periodo: reportDom.filtroFuncionarioPeriodo?.value
+                    });
+                    renderRelatorioFuncionarios();
+                });
+                reportDom.filtroFornecedoresForm?.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    await logRelatorioConsulta('fornecedores', {
+                        tipo: reportDom.filtroFornecedorTipo?.value,
+                        busca: reportDom.filtroFornecedorNome?.value,
+                        periodo: reportDom.filtroFornecedorPeriodo?.value
+                    });
+                    try {
+                        state.comprasFornecedor = await request('/compras-fornecedor');
+                    } catch (error) {
+                        console.error(error);
+                    }
+                    renderRelatorioFornecedores();
+                });
+
+                reportDom.exportItensPdf?.addEventListener('click', () => exportReportToPdf('itens'));
+                reportDom.exportClientesPdf?.addEventListener('click', () => exportReportToPdf('clientes'));
+                reportDom.exportVendasPdf?.addEventListener('click', () => exportReportToPdf('vendas'));
+                reportDom.exportFuncionariosPdf?.addEventListener('click', () => exportReportToPdf('funcionarios'));
+                reportDom.exportFornecedoresPdf?.addEventListener('click', () => exportReportToPdf('fornecedores'));
+            }
+
+            function populateSelect(select, data, placeholder) {
+                if (!select) return;
+                const currentValue = select.value;
+                select.innerHTML = `<option value="">${placeholder}</option>`;
+                data.forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.id;
+                    option.textContent = item.nome;
+                    if (item.id === currentValue) option.selected = true;
+                    select.appendChild(option);
+                });
+            }
+
+            function refreshSaleItemSelects() {
+                if (!dom.saleItemsContainer) return;
+                dom.saleItemsContainer.querySelectorAll('.sale-item-select').forEach(select => {
+                    const previous = select.value;
+                    select.innerHTML = '<option value="">Selecione o item</option>';
+                    state.itens.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.id;
+                        option.textContent = `${item.nome} • ${formatCurrency(item.valorUnitario)} • Estoque: ${item.quantidadeEstoque}`;
+                        if (item.id === previous) option.selected = true;
+                        select.appendChild(option);
+                    });
+                });
+            }
+
+            function ensureSaleRowExists() {
+                if (!dom.saleItemsContainer) return;
+                if (!dom.saleItemsContainer.querySelector('.sale-item-row')) {
+                    addSaleItemRow();
+                }
+            }
+
+            function addSaleItemRow() {
+                if (!dom.saleItemsContainer) return;
+                const row = document.createElement('div');
+                row.className = 'sale-item-row';
+                row.innerHTML = `
+                    <div class="form-group">
+                        <label>Item</label>
+                        <select class="sale-item-select" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade</label>
+                        <input type="number" class="sale-item-qty" min="1" value="1" required>
+                    </div>
+                    <button type="button" class="btn-remove" aria-label="Remover item">&times;</button>
+                `;
+
+                dom.saleItemsContainer.appendChild(row);
+                refreshSaleItemSelects();
+
+                row.querySelector('.sale-item-select').addEventListener('change', updateSaleTotal);
+                row.querySelector('.sale-item-qty').addEventListener('input', (e) => {
+                    if (Number(e.target.value) < 1) e.target.value = 1;
+                    updateSaleTotal();
+                });
+                row.querySelector('.btn-remove').addEventListener('click', () => {
+                    row.remove();
+                    ensureSaleRowExists();
+                    updateSaleTotal();
+                });
+                updateSaleTotal();
+            }
+
+            function readSaleItems() {
+                if (!dom.saleItemsContainer) return [];
+                return Array.from(dom.saleItemsContainer.querySelectorAll('.sale-item-row')).map(row => ({
+                    itemId: row.querySelector('.sale-item-select')?.value,
+                    quantidade: parseInt(row.querySelector('.sale-item-qty')?.value || '0', 10)
+                })).filter(item => item.itemId);
+            }
+
+            function updateSaleTotal() {
+                if (!dom.saleTotal) return;
+                const items = readSaleItems();
+                const sum = items.reduce((total, item) => {
+                    const catalogItem = state.itens.find(i => i.id === item.itemId);
+                    if (!catalogItem) return total;
+                    return total + (catalogItem.valorUnitario * item.quantidade);
+                }, 0);
+                dom.saleTotal.textContent = formatCurrency(sum);
+            }
+
+            function attachMasks() {
+                ['cpf', 'cpfFuncionario'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '').slice(0, 11);
+                        if (value.length > 9) value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+                        else if (value.length > 6) value = value.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+                        else if (value.length > 3) value = value.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+                        e.target.value = value;
+                    });
+                });
+
+                ['telefone', 'telefoneFuncionario', 'telefoneFornecedor'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '').slice(0, 11);
+                        if (value.length >= 11) value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                        else if (value.length >= 10) value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+                        else if (value.length >= 6) value = value.replace(/(\d{2})(\d{4})(\d{1,4})/, '($1) $2-$3');
+                        else if (value.length >= 3) value = value.replace(/(\d{2})(\d{1,4})/, '($1) $2');
+                        e.target.value = value;
+                    });
+                });
+
+                // CNPJ mask
+                const cnpjEl = document.getElementById('cnpj');
+                if (cnpjEl) {
+                    cnpjEl.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '').slice(0, 14);
+                        if (value.length > 12) value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
+                        else if (value.length > 8) value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{1,4})/, '$1.$2.$3/$4');
+                        else if (value.length > 5) value = value.replace(/(\d{2})(\d{3})(\d{1,3})/, '$1.$2.$3');
+                        else if (value.length > 2) value = value.replace(/(\d{2})(\d{1,3})/, '$1.$2');
+                        e.target.value = value;
+                    });
+                }
+            }
+
+            function handleClientForm() {
+                if (!dom.clienteForm) return;
+                dom.clienteForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    ['nomeError', 'cpfError', 'enderecoError', 'telefoneError'].forEach(id => setInputError(id, ''));
+
+                    const nome = document.getElementById('nome').value.trim();
+                    const cpf = document.getElementById('cpf').value.replace(/\D/g, '');
+                    const endereco = document.getElementById('endereco').value.trim();
+                    const telefone = document.getElementById('telefone').value.replace(/\D/g, '');
+
+                    if (nome.length < 3) { setInputError('nomeError', 'Nome obrigatório e mínimo 3 caracteres.'); return; }
+                    if (cpf.length !== 11) { setInputError('cpfError', 'Informe um CPF válido com 11 dígitos.'); return; }
+                    if (!endereco) { setInputError('enderecoError', 'Endereço é obrigatório.'); return; }
+                    if (telefone.length < 8) { setInputError('telefoneError', 'Telefone inválido.'); return; }
+
+                    try {
+                        await request('/clientes', {
+                            method: 'POST',
+                            body: JSON.stringify({ nome, cpf, endereco, telefone })
+                        });
+                        dom.clienteForm.reset();
+                        await loadClients();
+                        // keep user on the same form/subsection (no switch)
+                        showNotification('Ação realizada com sucesso', true);
+                    } catch (error) {
+                        showNotification(error.message, false);
+                    }
+                });
+            }
+
+            function handleFuncionarioForm() {
+                if (!dom.funcionarioForm) return;
+                dom.funcionarioForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const nome = document.getElementById('nomeFuncionario').value.trim();
+                    const cpf = document.getElementById('cpfFuncionario').value.replace(/\D/g, '');
+                    const cargo = document.getElementById('cargoFuncionario').value.trim();
+                    const telefone = document.getElementById('telefoneFuncionario').value.replace(/\D/g, '');
+
+                    if (nome.length < 3) { showNotification('Nome do funcionário deve ter pelo menos 3 caracteres.', false); return; }
+                    if (cpf.length !== 11) { showNotification('CPF do funcionário deve conter 11 dígitos.', false); return; }
+                    if (!cargo) { showNotification('Cargo é obrigatório.', false); return; }
+
+                    try {
+                        await request('/funcionarios', {
+                            method: 'POST',
+                            body: JSON.stringify({ nome, cpf, cargo, telefone })
+                        });
+                        dom.funcionarioForm.reset();
+                        await loadFuncionarios();
+                        showNotification('Ação realizada com sucesso', true);
+                    } catch (error) {
+                        showNotification(error.message, false);
+                    }
+                });
+            }
+
+            function handleFornecedorForm() {
+                if (!dom.fornecedorForm) return;
+                dom.fornecedorForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    ['tipoCompraError', 'cnpjError', 'enderecoFornecedorError', 'telefoneFornecedorError', 'emailFornecedorError'].forEach(id => setInputError(id, ''));
+
+                    const tipoCompra = document.getElementById('tipoCompra').value.trim();
+                    const cnpj = document.getElementById('cnpj').value.replace(/\D/g, '');
+                    const endereco = document.getElementById('enderecoFornecedor').value.trim();
+                    const telefone = document.getElementById('telefoneFornecedor').value.replace(/\D/g, '');
+                    const email = document.getElementById('emailFornecedor').value.trim();
+
+                    if (!tipoCompra || !['Comida', 'Bebida'].includes(tipoCompra)) {
+                        setInputError('tipoCompraError', 'Selecione a categoria.'); return;
+                    }
+                    if (cnpj.length !== 14) { setInputError('cnpjError', 'CNPJ deve conter 14 dígitos.'); return; }
+                    if (!endereco) { setInputError('enderecoFornecedorError', 'Endereço é obrigatório.'); return; }
+                    if (telefone.length < 8) { setInputError('telefoneFornecedorError', 'Telefone inválido.'); return; }
+                    if (!email || !email.includes('@')) { setInputError('emailFornecedorError', 'Email inválido.'); return; }
+
+                    try {
+                        await request('/fornecedores', {
+                            method: 'POST',
+                            body: JSON.stringify({ tipoCompra, cnpj, endereco, telefone, email })
+                        });
+                        dom.fornecedorForm.reset();
+                        await loadFornecedores();
+                        showNotification('Ação realizada com sucesso', true);
+                    } catch (error) {
+                        showNotification(error.message, false);
+                    }
+                });
+            }
+
+            function handleItemForm() {
+                if (!dom.itemForm) return;
+                dom.itemForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const nome = document.getElementById('itemName').value.trim();
+                    const descricao = document.getElementById('itemDescricao').value.trim();
+                    const categoryId = document.getElementById('itemCategoria').value.trim();
+                    const valorRaw = document.getElementById('itemValor').value;
+                    const quantidadeEstoque = parseInt(document.getElementById('itemQuantidade').value, 10);
+
+                    if (nome.length < 3 || descricao.length < 3 || !categoryId || isNaN(quantidadeEstoque) || quantidadeEstoque < 0) {
+                        showNotification('Revise os campos do item antes de salvar. Verifique nome, descrição, categoria e quantidade.', false);
+                        return;
+                    }
+
+                    if (!isValidDecimalValue(valorRaw)) {
+                        showNotification('O valor unitário deve ser um número decimal válido (ex.: 10.50).', false);
+                        return;
+                    }
+                    const valorUnitario = parseFloat(String(valorRaw).trim().replace(',', '.'));
+                    if (valorUnitario <= 0) {
+                        showNotification('O valor unitário deve ser maior que zero.', false);
+                        return;
+                    }
+
+                    try {
+                        await request('/itens', {
+                            method: 'POST',
+                            body: JSON.stringify({ nome, descricao, categoryId, valorUnitario, quantidadeEstoque })
+                        });
+                        dom.itemForm.reset();
+                        await loadItems();
+                        showNotification('Ação realizada com sucesso', true);
+                    } catch (error) {
+                        showNotification(error.message, false);
+                    }
+                });
+            }
+
+            async function loadCategorias() {
+                try {
+                    state.categorias = await request('/categorias');
+                    renderCategorias();
+                    updateItemCategorySelect();
+                    refreshReports();
+                } catch (error) {
+                    console.error(error);
+                    showNotification(error.message, false);
+                }
+            }
+
+            function renderCategorias() {
+                const tbody = document.getElementById('categoriasTableBody');
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                if (!state.categorias || !state.categorias.length) {
+                    tbody.innerHTML = '<tr><td colspan="2">Nenhuma categoria cadastrada.</td></tr>';
+                    return;
+                }
+
+                state.categorias.forEach((categoria) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHtml(categoria.nome)}</td>
+                        <td class="action-icons">
+                            <button class="delete-btn" data-id="${categoria.id}"><i class='bx bx-trash'></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function updateItemCategorySelect() {
+                const select = document.getElementById('itemCategoria');
+                if (!select || !state.categorias) return;
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">Selecione uma categoria...</option>';
+                state.categorias.forEach((categoria) => {
+                    const option = document.createElement('option');
+                    option.value = categoria.id;
+                    option.textContent = categoria.nome;
+                    select.appendChild(option);
+                });
+                if (state.categorias.some(cat => cat.id === currentValue)) {
+                    select.value = currentValue;
+                }
+            }
+
+            function handleCategoriaForm() {
+                const form = document.getElementById('categoriaForm');
+                if (!form) return;
+                form.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const nome = document.getElementById('categoriaNome').value.trim();
+                    if (nome.length < 3) {
+                        setInputError('categoriaNomeError', 'O nome deve ter pelo menos 3 caracteres.');
+                        return;
+                    }
+                    try {
+                        await request('/categorias', {
+                            method: 'POST',
+                            body: JSON.stringify({ nome })
+                        });
+                        form.reset();
+                        await loadCategorias();
+                        showNotification('Categoria adicionada com sucesso', true);
+                    } catch (error) {
+                        showNotification(error.message, false);
+                    }
+                });
+            }
+
+            async function deleteCategoria(id) {
+                if (!confirm('Tem certeza que deseja deletar esta categoria?')) return;
+                try {
+                    await request(`/categorias/${id}`, { method: 'DELETE' });
+                    await loadCategorias();
+                    showNotification('Categoria deletada com sucesso', true);
+                } catch (error) {
+                    showNotification(error.message, false);
+                }
+            }
+
+            function handleVendaForm() {
+                if (!dom.vendaForm) return;
+                const addItemBtn = document.getElementById('addSaleItem');
+                addItemBtn?.addEventListener('click', () => {
+                    addSaleItemRow();
+                });
+
+                dom.vendaForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    setInputError('vendaClienteError', '');
+                    setInputError('vendaFuncionarioError', '');
+                    if (dom.vendaItensError) dom.vendaItensError.textContent = '';
+
+                    const clienteId = dom.vendaCliente?.value;
+                    const funcionarioId = dom.vendaFuncionario?.value;
+                    const itens = readSaleItems();
+
+                    if (!clienteId) { setInputError('vendaClienteError', 'Selecione um cliente.'); return; }
+                    if (!funcionarioId) { setInputError('vendaFuncionarioError', 'Selecione um funcionário.'); return; }
+                    if (!itens.length) {
+                        if (dom.vendaItensError) dom.vendaItensError.textContent = 'Adicione ao menos um item.';
+                        return;
+                    }
+                    if (itens.some(item => item.quantidade <= 0)) {
+                        if (dom.vendaItensError) dom.vendaItensError.textContent = 'Quantidade deve ser maior que zero.';
+                        return;
+                    }
+
+                    try {
+                        await request('/vendas', {
+                            method: 'POST',
+                            body: JSON.stringify({ clienteId, funcionarioId, itens })
+                        });
+                        dom.vendaForm.reset();
+                        dom.saleItemsContainer.innerHTML = '';
+                        ensureSaleRowExists();
+                        updateSaleTotal();
+                        await Promise.all([loadItems(), loadVendas()]);
+                        showNotification('Ação realizada com sucesso', true);
+                    } catch (error) {
+                        if (dom.vendaItensError) dom.vendaItensError.textContent = error.message;
+                    }
+                });
+            }
+
+
+            const compraCatalogCache = {};
+            const cartModal = document.getElementById('cartModal');
+            const cartModalBody = document.getElementById('cartModalBody');
+            const cartModalTotal = document.getElementById('cartModalTotal');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartFinalizeBtn = document.getElementById('cartFinalizeBtn');
+            const cartNavBtn = document.getElementById('cartNavBtn');
+            const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+            function normalizeCategoria(c) {
+                if (!c) return '';
+                const t = c.trim();
+                if (t.toLowerCase() === 'comida') return 'Comida';
+                if (t.toLowerCase() === 'bebida') return 'Bebida';
+                return t;
+            }
+
+            function updateCartBadge(count) {
+                if (!cartBadge) return;
+                cartBadge.textContent = String(count);
+                cartBadge.classList.toggle('visible', count > 0);
+            }
+
+            function renderCartModal() {
+                const lines = window.PurchaseCart.getLines();
+                updateCartBadge(window.PurchaseCart.getTotalCount());
+                if (!cartModalBody) return;
+
+                if (!lines.length) {
+                    cartModalBody.innerHTML = '<p style="text-align:center;color:#6c757d;">Seu carrinho está vazio.</p>';
+                    if (cartModalTotal) cartModalTotal.textContent = '';
+                    if (cartFinalizeBtn) cartFinalizeBtn.disabled = true;
+                    return;
+                }
+
+                cartModalBody.innerHTML = `
+                    <table class="cart-lines-table">
+                        <thead>
+                            <tr>
+                                <th>Fornecedor</th>
+                                <th>Produto</th>
+                                <th class="text-right">Qtd</th>
+                                <th class="text-right">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${lines.map(l => `
+                                <tr>
+                                    <td>${escapeHtml(l.fornecedorNome)}</td>
+                                    <td>${escapeHtml(l.nomeProduto)}</td>
+                                    <td class="text-right">${l.quantidade}</td>
+                                    <td class="text-right">${formatCurrency(l.subtotal)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>`;
+                if (cartModalTotal) {
+                    cartModalTotal.textContent = `Total: ${formatCurrency(window.PurchaseCart.getTotalValue())}`;
+                }
+                if (cartFinalizeBtn) cartFinalizeBtn.disabled = false;
+            }
+
+            function openCartModal() {
+                renderCartModal();
+                cartModal?.classList.add('is-open');
+            }
+
+            function closeCartModal() {
+                cartModal?.classList.remove('is-open');
+            }
+
+            async function loadCatalogoFornecedor(categoria) {
+                const key = normalizeCategoria(categoria);
+                if (compraCatalogCache[key]) return compraCatalogCache[key];
+                const produtos = await request(`/compras-fornecedor/catalogo/${encodeURIComponent(key)}`);
+                compraCatalogCache[key] = produtos;
+                return produtos;
+            }
+
+            function formatCnpjDisplay(cnpj) {
+                const d = (cnpj || '').replace(/\D/g, '');
+                if (d.length !== 14) return cnpj || '';
+                return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+            }
+
+            async function renderCompraFornecedores() {
+                const container = document.getElementById('compraFornecedoresList');
+                if (!container) return;
+
+                await loadFornecedores();
+                const lista = state.fornecedores.filter(f => {
+                    const cat = normalizeCategoria(f.tipoCompra);
+                    return cat === 'Comida' || cat === 'Bebida';
+                });
+
+                if (!lista.length) {
+                    container.innerHTML = '<p style="text-align:center;color:#6c757d;">Atualmente nenhum fornecedor cadastrado, cadastre fornecedores para ver eles aqui e realizar suas compras</p>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                for (const fornecedor of lista) {
+                    const categoria = normalizeCategoria(fornecedor.tipoCompra);
+                    const card = document.createElement('div');
+                    card.className = 'compra-fornecedor-card';
+                    card.dataset.fornecedorId = fornecedor.id;
+
+                    card.innerHTML = `
+                        <div class="compra-fornecedor-header" role="button" tabindex="0" aria-expanded="false">
+                            <div class="compra-fornecedor-info">
+                                <div><strong>Categoria</strong>${escapeHtml(categoria)}</div>
+                                <div><strong>CNPJ</strong>${escapeHtml(formatCnpjDisplay(fornecedor.cnpj))}</div>
+                                <div><strong>Endereço</strong>${escapeHtml(fornecedor.endereco)}</div>
+                                <div><strong>Telefone</strong>${escapeHtml(fornecedor.telefone)}</div>
+                                <div><strong>E-mail</strong>${escapeHtml(fornecedor.email)}</div>
+                            </div>
+                            <i class='bx bx-chevron-down compra-chevron'></i>
+                        </div>
+                        <div class="compra-produtos-panel">
+                            <p class="loading-produtos" style="padding:1rem;text-align:center;color:#6c757d;">Carregando produtos...</p>
+                        </div>`;
+
+                    const header = card.querySelector('.compra-fornecedor-header');
+                    const panel = card.querySelector('.compra-produtos-panel');
+
+                    header.addEventListener('click', async () => {
+                        const expanded = card.classList.toggle('expanded');
+                        header.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                        if (expanded && panel.querySelector('.loading-produtos')) {
+                            try {
+                                const produtos = await loadCatalogoFornecedor(categoria);
+                                panel.innerHTML = `
+                                    <table class="compra-produtos-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Produto</th>
+                                                <th class="text-right">Estoque</th>
+                                                <th class="text-right">Valor</th>
+                                                <th class="text-right">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${produtos.map(p => {
+                                                const baseEst = p.estoqueExibicao ?? 10;
+                                                const disp = getEstoqueDisponivelFornecedor(fornecedor.id, p.nome, baseEst);
+                                                return `
+                                                <tr>
+                                                    <td>${escapeHtml(p.nome)}</td>
+                                                    <td class="text-right" data-compra-estoque data-fornecedor-id="${fornecedor.id}" data-produto="${p.nome}" data-base-estoque="${baseEst}">${disp}</td>
+                                                    <td class="text-right">${formatCurrency(p.preco)}</td>
+                                                    <td>
+                                                        <div class="compra-qty-actions">
+                                                            <button type="button" class="compra-qty-btn remove" data-action="remove" data-nome="${p.nome}" title="Remover">−</button>
+                                                            <button type="button" class="compra-qty-btn add" data-action="add" data-nome="${p.nome}" data-preco="${p.preco}" title="Adicionar">+</button>
+                                                        </div>
+                                                    </td>
+                                                </tr>`;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>`;
+
+                                panel.querySelectorAll('.compra-qty-btn').forEach(btn => {
+                                    btn.addEventListener('click', (e) => {
+                                        e.stopPropagation();
+                                        const nome = btn.dataset.nome;
+                                        const preco = parseFloat(btn.dataset.preco);
+                                        if (btn.dataset.action === 'add') {
+                                            const baseEst = parseInt(btn.closest('tr')?.querySelector('[data-base-estoque]')?.dataset.baseEstoque || '10', 10);
+                                            const disponivel = getEstoqueDisponivelFornecedor(fornecedor.id, nome, baseEst);
+                                            if (disponivel <= 0) {
+                                                showNotification('Estoque insuficiente para este produto.', false);
+                                                return;
+                                            }
+                                            window.PurchaseCart.addItem({
+                                                fornecedorId: fornecedor.id,
+                                                fornecedorNome: categoria + ' — ' + formatCnpjDisplay(fornecedor.cnpj),
+                                                fornecedorCategoria: categoria,
+                                                nomeProduto: nome,
+                                                preco
+                                            });
+                                            showNotification(`${nome} adicionado ao carrinho.`, true);
+                                        } else {
+                                            window.PurchaseCart.removeItem(fornecedor.id, nome);
+                                        }
+                                    });
+                                });
+                            } catch (err) {
+                                panel.innerHTML = `<p style="color:#dc3545;padding:1rem;">${escapeHtml(err.message)}</p>`;
+                            }
+                        }
+                    });
+
+                    container.appendChild(card);
+                }
+            }
+
+            function pickRes(obj, camel, pascal) {
+                return obj?.[camel] ?? obj?.[pascal];
+            }
+
+            async function exportCompraPdf(resultados) {
+                await pdfDependencyLoader.ensureLoaded();
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'pt', 'a4');
+                const marginLeft = 40;
+                let y = 40;
+
+                pdf.setFontSize(16);
+                pdf.text('Comprovante de Compra', marginLeft, y);
+                y += 22;
+                pdf.setFontSize(10);
+                pdf.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, marginLeft, y);
+                y += 24;
+
+                resultados.forEach((res) => {
+                    const categoria = pickRes(res, 'fornecedorCategoria', 'FornecedorCategoria');
+                    const cnpj = pickRes(res, 'fornecedorCnpj', 'FornecedorCnpj');
+                    const email = pickRes(res, 'fornecedorEmail', 'FornecedorEmail');
+                    const itens = pickRes(res, 'itens', 'Itens') || [];
+                    const total = pickRes(res, 'total', 'Total');
+
+                    pdf.setFontSize(12);
+                    pdf.text(`Fornecedor — Categoria: ${categoria}`, marginLeft, y);
+                    y += 14;
+                    pdf.setFontSize(10);
+                    pdf.text(`CNPJ: ${formatCnpjDisplay(cnpj)} | E-mail: ${email}`, marginLeft, y);
+                    y += 18;
+
+                    pdf.autoTable({
+                        startY: y,
+                        head: [['Produto', 'Qtd', 'Valor unit.', 'Subtotal']],
+                        body: itens.map(i => [
+                            pickRes(i, 'nomeProduto', 'NomeProduto'),
+                            String(pickRes(i, 'quantidade', 'Quantidade')),
+                            formatCurrency(Number(pickRes(i, 'valorUnitario', 'ValorUnitario'))),
+                            formatCurrency(Number(pickRes(i, 'subtotal', 'Subtotal')))
+                        ]),
+                        styles: { fontSize: 10 },
+                        headStyles: { fillColor: [32, 63, 95] },
+                        margin: { left: marginLeft }
+                    });
+                    y = pdf.lastAutoTable.finalY + 10;
+                    pdf.setFontSize(11);
+                    pdf.text(`Subtotal fornecedor: ${formatCurrency(Number(total))}`, marginLeft, y);
+                    y += 20;
+                });
+
+                const totalGeral = resultados.reduce((s, r) => s + Number(pickRes(r, 'total', 'Total') || 0), 0);
+                pdf.setFontSize(12);
+                pdf.text(`Total geral: ${formatCurrency(totalGeral)}`, marginLeft, y + 6);
+
+                pdf.save(`compra_fornecedor_${new Date().toISOString().slice(0, 10)}.pdf`);
+            }
+
+            async function finalizarCompraCarrinho() {
+                const lines = window.PurchaseCart.getLines();
+                if (!lines.length) {
+                    showNotification('Carrinho vazio.', false);
+                    return;
+                }
+
+                const ok = await openConfirm('Finalizar compra e gerar comprovante em PDF?');
+                if (!ok) return;
+
+                if (cartFinalizeBtn) {
+                    cartFinalizeBtn.disabled = true;
+                    cartFinalizeBtn.textContent = 'Processando...';
+                }
+
+                await refreshAuthToken();
+
+                const porFornecedor = new Map();
+                lines.forEach(l => {
+                    if (!porFornecedor.has(l.fornecedorId)) porFornecedor.set(l.fornecedorId, []);
+                    porFornecedor.get(l.fornecedorId).push(l);
+                });
+
+                const resultados = [];
+                try {
+                    for (const [fornecedorId, itens] of porFornecedor) {
+                        const payload = {
+                            fornecedorId,
+                            itens: itens.map(i => ({ nomeProduto: i.nomeProduto, quantidade: i.quantidade }))
+                        };
+                        const res = await request('/compras-fornecedor/finalizar', {
+                            method: 'POST',
+                            body: JSON.stringify(payload),
+                            suppressLogoutOn401: true
+                        });
+                        resultados.push(res);
+                    }
+
+                    try {
+                        await exportCompraPdf(resultados);
+                    } catch (pdfErr) {
+                        console.error(pdfErr);
+                        showNotification('Compra salva, mas não foi possível gerar o PDF.', false);
+                    }
+
+                    window.PurchaseCart.clear();
+                    closeCartModal();
+                    try {
+                        state.comprasFornecedor = await request('/compras-fornecedor');
+                    } catch {
+                        state.comprasFornecedor = [];
+                    }
+                    refreshCompraStockCells();
+                    await loadItems();
+                    sessionManager?.touch();
+                    showNotification('Compra finalizada com sucesso.', true);
+                } catch (err) {
+                    showNotification(err.message || 'Erro ao finalizar compra.', false);
+                } finally {
+                    if (cartFinalizeBtn) {
+                        cartFinalizeBtn.disabled = window.PurchaseCart.getTotalCount() === 0;
+                        cartFinalizeBtn.textContent = 'Finalizar compra';
+                    }
+                }
+            }
+
+            function getEstoqueDisponivelFornecedor(fornecedorId, nomeProduto, baseEstoque) {
+                const base = Number(baseEstoque) || 10;
+                const noCarrinho = window.PurchaseCart.getQuantity(fornecedorId, nomeProduto);
+                return Math.max(0, base - noCarrinho);
+            }
+
+            function refreshCompraStockCells() {
+                document.querySelectorAll('[data-compra-estoque]').forEach((cell) => {
+                    const fornecedorId = cell.dataset.fornecedorId;
+                    const produto = cell.dataset.produto;
+                    const base = cell.dataset.baseEstoque;
+                    cell.textContent = String(getEstoqueDisponivelFornecedor(fornecedorId, produto, base));
+                });
+            }
+
+            function setupCartUi() {
+                window.PurchaseCart.onChange(() => {
+                    renderCartModal();
+                    refreshCompraStockCells();
+                });
+
+                cartNavBtn?.addEventListener('click', openCartModal);
+                cartCloseBtn?.addEventListener('click', closeCartModal);
+                cartFinalizeBtn?.addEventListener('click', finalizarCompraCarrinho);
+
+                cartModal?.addEventListener('click', (e) => {
+                    if (e.target === cartModal) closeCartModal();
+                });
+
+                updateCartBadge(0);
+            }
+
+            function showSection(targetId) {
+                const sections = document.querySelectorAll('.section-content');
+                sections.forEach(section => {
+                    section.style.display = 'none';
+                    const sidebar = section.querySelector('.sidebar');
+                    const mainContent = section.querySelector('.main-content');
+                    if (sidebar && mainContent) {
+                        sidebar.classList.remove('active');
+                        mainContent.classList.remove('shifted');
+                    }
+                    // hide any second-level cadastros menus when leaving
+                    const lvl2s = section.querySelectorAll('.sidebar-content.level2');
+                    lvl2s.forEach(el => {
+                        el.style.display = 'none';
+                        el.classList.remove('show');
+                    });
+                });
+
+                const targetSection = document.getElementById(`${targetId}-section`);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    const sidebar = targetSection.querySelector('.sidebar');
+                    const mainContent = targetSection.querySelector('.main-content');
+                    if (sidebar && mainContent) {
+                        requestAnimationFrame(() => {
+                            sidebar.classList.add('active');
+                            mainContent.classList.add('shifted');
+                        });
+                    }
+                    // if cadastros, clear any content-area so user sees blank
+                    if (targetId === 'cadastros') {
+                        targetSection.querySelectorAll('.content-area').forEach(area => area.style.display = 'none');
+                        cadastrosState.content = null;
+                    }
+                }
+
+                if (targetId === 'relatorio') {
+                    const defaultLink = document.querySelector('#relatorio-section .sidebar-item[href="#relatorio-itens"]');
+                    if (defaultLink) switchContent('relatorio-itens', defaultLink);
+                }
+            }
+
+            function setupNavigation() {
+                const navLinks = document.querySelectorAll('.nav-items a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                        showSection(targetId);
+
+                        if (targetId === 'cadastros') {
+                            loadClients();
+                            loadFuncionarios();
+                        }
+
+                        if (targetId === 'item') {
+                            loadItems();
+                            loadCategorias();
+                        }
+                        if (targetId === 'venda') {
+                            ensureSaleRowExists();
+                            loadVendas();
+                        }
+                        if (targetId === 'compra') {
+                            renderCompraFornecedores();
+                        }
+                        if (targetId === 'relatorio') {
+                            loadClients();
+                            loadFuncionarios();
+                            loadItems();
+                            loadVendas();
+                            refreshReports();
+                        }
+                    });
+                });
+
+                const dashboardLink = document.querySelector('.nav-items a[href="#dashboard"]');
+                if (dashboardLink) {
+                    dashboardLink.classList.add('active');
+                    showSection('dashboard');
+                } else {
+                    // no explicit dashboard nav, open section corresponding to any link marked active in HTML
+                    const activeLink = document.querySelector('.nav-items a.active');
+                    if (activeLink) {
+                        const targetId = activeLink.getAttribute('href').substring(1);
+                        showSection(targetId);
+                    }
+                }
+            }
+
+            function switchContent(contentId, element) {
+                const section = element.closest('.section-content');
+                if (!section) return;
+                section.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+                element.classList.add('active');
+                section.querySelectorAll('.content-area').forEach(area => {
+                    area.style.display = 'none';
+                    area.classList.remove('show');
+                });
+                const area = document.getElementById(contentId);
+                if (area) {
+                    area.style.display = 'block';
+                    requestAnimationFrame(() => area.classList.add('show'));
+                }
+                if (section.id === 'cadastros-section') {
+                    cadastrosState.content = contentId;
+                }
+                if (section.id === 'item-section') {
+                    itemsState.content = contentId;
+                }
+            }
+
+            window.switchContent = switchContent;
+            window.showSalesList = (element) => {
+                switchContent('vendas-lista', element);
+                loadVendas();
+            };
+            window.showNewSale = (element) => {
+                switchContent('venda-nova', element);
+                ensureSaleRowExists();
+            };
+
+            sessionManager = window.SessionManager.create({
+                apiBaseUrl: API_BASE_URL,
+                onActivityRefresh: refreshAuthToken,
+                getToken: () => localStorage.getItem('authToken'),
+                setToken: (token, payload) => {
+                    localStorage.setItem('authToken', token);
+                    if (payload?.nome || payload?.email) {
+                        localStorage.setItem('userData', JSON.stringify({
+                            name: payload.nome,
+                            userEmail: payload.email
+                        }));
+                    }
+                },
+                onLogout: () => {
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userData');
+                    window.location.href = 'index.html';
+                }
+            });
+            sessionManager.start();
+            setupCartUi();
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadExchangeRate();
+                setInterval(loadExchangeRate, 5 * 60 * 1000);
+                setupNavigation();
+                setupReportSection();
+                attachMasks();
+                handleClientForm();
+                handleFuncionarioForm();
+                handleFornecedorForm();
+                handleItemForm();
+                handleCategoriaForm();
+                handleVendaForm();
+                setupCadastrosSidebar();
+                ensureSaleRowExists();
+                refreshReports();
+                loadClients();
+                loadFuncionarios();
+                loadFornecedores();
+                loadCategorias();
+                loadItems();
+                setupTableActions();
+                loadVendas();
+            });
+        })();
+    </script>
+
+    <!-- Notification toast -->
+    <div id="notification-toast" class="notification-toast">
+        <span id="notification-message"></span>
+    </div>
+</body>
+</html>
+

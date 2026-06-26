@@ -1,0 +1,12 @@
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Release\net8.0\tcc.ServiceDefaults.deps.json
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Release\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\bin\Release\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.AssemblyInfo.cs
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\refint\tcc.ServiceDefaults.dll
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\tcc.ServiceDefaults.pdb
+C:\Users\gusta\OneDrive\Área de Trabalho\SistemaContabilidade-main\tcc\tcc.ServiceDefaults\obj\Release\net8.0\ref\tcc.ServiceDefaults.dll
